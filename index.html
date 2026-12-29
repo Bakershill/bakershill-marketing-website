@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakershill Marketing</title>
+<meta name="claude:search" content="Website einer Marketing- und Webdesign-Agentur für Kleinbetriebe. Oben baut sich eine Beispielseite mit echtem Foto vor den Augen des Besuchers auf, mit Zeitmesser; Besucher tippen ihren Firmennamen ein, wählen Branche und Farbe. Dann der Weg eines Kunden: Google-Treffer, Seite am Handy, Anruf. Eine Vorführung, wie Änderungen per Nachricht erledigt und freigegeben werden, ein Website-Check mit Ja/Nein-Fragen, echte Referenzen, KI-Leistungen, drei Preispakete, ein Vergleich Agentur gegen Baukasten gegen Bakershill inklusive eigener Arbeitsstunden mit einstellbarem Stundenwert, Umsteiger-Aktion, Fragen und Kontaktformular. Dazu ein Gutschein für eine kostenlose Stunde KI-Beratung für Firmenchefs. Heller Look in Petrol.">
+<meta name="description" content="Websites für Kleinbetriebe in Österreich: Texte, Domain, Mailadressen, Google-Optimierung und laufende Betreuung inklusive, ab 29 € im Monat. Änderungen per Nachricht. Dazu KI-Lösungen, Videos und Social Media.">
+<meta property="og:title" content="Bakershill Marketing: Die Website, die für Sie arbeitet">
+<meta property="og:description" content="Websites für Kleinbetriebe, alles inklusive, ab 29 € im Monat. Sie schicken eine Nachricht, wir ändern die Seite.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bakershill Marketing","description":"Websites, KI-Lösungen, Videos und Social Media für Kleinbetriebe in Österreich.","email":"cb@bakershill.group","url":"https://marketing.bakershill.group/","address":{"@type":"PostalAddress","addressLocality":"Graz","addressCountry":"AT"},"areaServed":{"@type":"Country","name":"Österreich"},"priceRange":"ab 29 € im Monat","image":"https://marketing.bakershill.group/img/og.jpg","founder":{"@type":"Person","name":"Christoph Bäckenberger","image":"https://marketing.bakershill.group/img/cb.jpg"}}</script>
+<link rel="canonical" href="https://marketing.bakershill.group/">
+<meta property="og:url" content="https://marketing.bakershill.group/">
+<meta property="og:image" content="https://marketing.bakershill.group/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/InstrumentSans.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/InstrumentSerif.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/InstrumentSerif-Italic.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#FCFBF8;--ink:#1D212B;--mute:#5B6066;--pet:#0C2B2D;--pet2:#1D5C58;--pet3:#174446;--cu:#B0532B;--sand:#F3EEE4;--line:#E4DED3;--card:#fff;--tint:#E6F0EE}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:#FCFBF8}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.05;font-weight:600;letter-spacing:-.015em;color:var(--pet)}
+h1{font-size:clamp(36px,5.2vw,62px)}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:21px;line-height:1.2}
+em.s,.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+h1 em.s,h2 em.s{color:var(--pet2)}
+p{margin:0 0 1em}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.5vw,19.5px);color:var(--mute);max-width:62ch}
+.lead.c{margin-inline:auto;text-align:center}
+.tc{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px/1 "Instrument Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.cu,.btn.pe{background:var(--pet);color:#fff}.btn.cu:hover,.btn.pe:hover{background:var(--pet3)}
+.btn.ol{border:1.5px solid var(--pet);background:transparent;color:var(--pet)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:15px}
+:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
+.scroll{overflow-x:auto}
+.mini{font-size:14px;color:var(--mute)}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+.draft{font-size:13.5px;color:var(--mute);text-align:center;padding:9px 16px;background:var(--sand);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:9;background:rgba(252,251,248,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:26px;min-height:68px;max-width:none;padding-inline:max(5vw,16px)}
+.logo{font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap;color:var(--pet)}
+.logo span{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--pet2);font-size:23px}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-weight:500;color:var(--mute);font-size:15.5px}
+nav ul a:hover{color:var(--pet)}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:radial-gradient(1000px 520px at 50% -12%,#DFEBE8 0%,transparent 62%),linear-gradient(180deg,#FCFBF8,#F6F1E8);overflow:hidden;text-align:center;padding-top:clamp(28px,4vw,48px)}
+.hero .in{max-width:1060px}
+.hero h1{max-width:15ch;margin-inline:auto}
+.hero .lead{margin:18px auto 0;text-align:center;max-width:60ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;justify-content:center}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px;font-size:15px;color:var(--mute);justify-content:center}
+.facts b{color:var(--pet);font-weight:700}
+.try{text-align:left;margin-top:clamp(26px,3.5vw,40px)}
+.stage{position:relative;padding:0 0 26px}
+.win{border-radius:16px;background:#fff;box-shadow:0 40px 90px -36px rgba(12,43,45,.5),0 0 0 1px var(--line);overflow:hidden;container-type:inline-size}
+.bar3{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#F1EDE5;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}
+.bar3 i{width:9px;height:9px;border-radius:50%;background:#D5CDBE}
+.bar3 span{margin-left:10px;background:#fff;border-radius:6px;padding:2px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.win .body{position:relative;min-height:14em;font-size:clamp(7px,1.35cqw,12.5px)}
+.win .ms{font-size:1em}
+.skel{position:absolute;inset:0;background:#fff;padding:1.3em 1.5em;display:grid;grid-template-columns:1.1fr 1fr;gap:1.5em;transition:opacity .5s;z-index:2;align-items:center}
+.skel.off{opacity:0;pointer-events:none}
+.skel i{display:block;border-radius:.5em;background:linear-gradient(90deg,#EFEBE3 25%,#F8F6F1 50%,#EFEBE3 75%);background-size:200% 100%;animation:shm 1.1s linear infinite}
+@keyframes shm{to{background-position:-200% 0}}
+.phone{border-radius:26px;padding:7px;background:linear-gradient(145deg,#2a3436,#0b1112);box-shadow:0 30px 50px -22px rgba(0,0,0,.6),inset 0 0 0 1.5px #4a5759}
+.phone .scr{border-radius:20px;overflow:hidden;background:#fff;aspect-ratio:9/18;container-type:inline-size}
+.phone .ms{font-size:clamp(4.5px,4.4cqw,8.5px)}
+.hero .phone{position:absolute;right:-6px;bottom:-4px;width:clamp(120px,19%,190px);opacity:0;transform:translate(48px,28px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.hero .phone.in{opacity:1;transform:none}
+.hst{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:15px;color:var(--mute);min-height:30px;flex-wrap:wrap}
+.hst .tm{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pet);min-width:3.4em;font-size:17px}
+.hst .tm:empty{display:none}
+.hst b{color:var(--pet)}
+.hst button{margin-left:auto;font:500 14px "Instrument Sans",sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--pet);border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
+.cfg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;margin-top:16px;align-items:end}
+.cfg label{display:grid;gap:4px;font-size:13.5px;color:var(--mute)}
+.cfg label b{color:var(--pet);font-weight:600}
+.cfg input,.cfg select{font:16px "Instrument Sans",sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);min-height:48px;width:100%}
+.cfg input:focus,.cfg select:focus{border-color:var(--pet2)}
+.sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:48px}
+.sw button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--pet)}
+@media(max-width:600px){.cfg{grid-template-columns:minmax(0,1fr)}.hero .phone{display:none}.stage{padding-bottom:0}.hst button{margin-left:0}}
+
+/* mini site */
+.ms{background:#fff;color:#1d212b;line-height:1.35;font-family:"Instrument Sans",sans-serif;padding-bottom:1.2em;min-height:100%}
+.ms .b{opacity:0;transform:translateY(.5em);transition:opacity .45s,transform .45s}
+.ms .b.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.ms .b{opacity:1;transform:none}}
+.ms-banner{background:var(--ma);color:#fff;text-align:center;padding:.55em 1em;font-size:.85em;font-weight:600}
+.ms-tel{background:#F6F4EF;color:var(--mb);text-align:center;padding:.45em 1em;font-size:.8em;font-weight:600}
+.ms-nav{display:flex;align-items:center;gap:1em;padding:1em 1.5em;border-bottom:1px solid #eee}
+.ms-logo{font-weight:700;font-size:1.15em;color:var(--mb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.3em}
+.ms-links{margin-left:auto;color:#667;font-size:.85em;white-space:nowrap}
+.ms-cta{display:inline-block;background:var(--ma);color:#fff;padding:.5em 1em;border-radius:2em;font-size:.82em;font-weight:600;white-space:nowrap}
+.ms-cta.ol{background:transparent;color:var(--mb);box-shadow:inset 0 0 0 1px var(--mb)}
+.ms-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5em;padding:1.8em 1.5em;align-items:center}
+.ms-h small{display:block;font-size:.78em;color:#777;margin-bottom:.4em}
+.ms-h h4{font-size:2.1em;line-height:1.05;margin:0 0 .4em;color:var(--mb);letter-spacing:-.01em;min-height:2.1em}
+.ms-h p{font-size:.92em;color:#555;margin:0 0 1em}
+.ms-img{aspect-ratio:4/3;border-radius:.9em;background:linear-gradient(150deg,var(--ma),var(--mb));position:relative;overflow:hidden}
+.ms-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ms-img.new img{transform:scaleX(-1);filter:saturate(1.2) contrast(1.05)}
+.ms-img small{position:absolute;bottom:.6em;right:.8em;font-size:.72em;color:#fff;background:rgba(0,0,0,.35);padding:.2em .6em;border-radius:1em}
+.ms-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9em;padding:0 1.5em}
+.ms-card{background:#F6F4EF;border-radius:.7em;padding:1em;font-size:.86em;color:#555}
+.ms-card b{display:block;color:var(--mb);margin-bottom:.15em}
+.ms-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;padding:1.4em 1.5em 0;font-size:.8em;color:#555}
+.ms-foot b{color:var(--mb)}
+.ms-stars{color:#E0A030;letter-spacing:.05em}
+.ms .hl{outline:.28em solid var(--cu);outline-offset:.2em;border-radius:.3em;animation:hlp 1.1s 3}
+@keyframes hlp{50%{outline-color:transparent}}
+.ms.ph .ms-links{display:none}
+.ms.ph .ms-nav{padding:1.2em 1.2em .8em}
+.ms.ph .ms-hero{grid-template-columns:1fr;padding:1.2em;gap:1em}
+.ms.ph .ms-h h4{font-size:1.9em;min-height:0}
+.ms.ph .ms-row{grid-template-columns:1fr;padding:0 1.2em;gap:.6em}
+.ms.ph .ms-foot{grid-template-columns:1fr;padding:1em 1.2em 0;gap:.6em}
+.ms.ph .ms-cta.ol{display:none}
+/* layout variants */
+.ms-hero.v1 .ms-img{order:-1}
+.ms-hero.v2{grid-template-columns:1fr;padding:0;position:relative;min-height:16em}
+.ms-hero.v2 .ms-img{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.ms-hero.v2 .ms-img::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.68) 30%,rgba(0,0,0,.12))}
+.ms-hero.v2 .ms-img small{z-index:1}
+.ms-hero.v2 .ms-h{position:relative;z-index:1;padding:2.4em 1.5em;max-width:62%}
+.ms-hero.v2 .ms-h h4,.ms-hero.v2 .ms-h small,.ms-hero.v2 .ms-h p{color:#fff}
+.ms-hero.v2 .ms-h p{opacity:.9}
+.ms-hero.v2 .ms-cta.ol{color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.ms-hero.v3{grid-template-columns:1fr;text-align:center;gap:1.2em}
+.ms-hero.v3 .ms-h{max-width:34em;margin:0 auto}
+.ms-hero.v3 .ms-h h4{min-height:0}
+.ms-hero.v3 .ms-img{aspect-ratio:21/9}
+.ms.ph .ms-hero.v2{min-height:19em}
+.ms.ph .ms-hero.v2 .ms-h{max-width:100%;padding:1.6em 1.2em}
+.ms.ph .ms-hero.v3 .ms-img{aspect-ratio:4/3}
+/* font styles */
+.ms.fs1 .ms-h h4,.ms.fs1 .ms-logo{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.ms.fs1 .ms-h h4{font-size:2.5em;min-height:1.8em}
+.ms.fs1 .ms-logo{font-size:1.35em}
+.ms.fs1 .ms-card{background:#fff;border:1px solid #ece8e0}
+.ms.fs2 .ms-h h4{text-transform:uppercase;letter-spacing:.05em;font-size:1.75em;font-weight:800;min-height:2.5em}
+.ms.fs2 .ms-logo{text-transform:uppercase;letter-spacing:.12em;font-size:.95em}
+.ms.fs2 .ms-cta{border-radius:.3em}
+.ms.fs2 .ms-card{border-left:.3em solid var(--ma);border-radius:.2em}
+.ms.ph.fs1 .ms-h h4{font-size:2.1em;min-height:0}
+.ms.ph.fs2 .ms-h h4{font-size:1.45em;min-height:0}
+
+/* journey */
+.jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.jc{border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.jm{background:var(--sand);padding:24px;min-height:270px;display:grid;place-items:center;container-type:inline-size}
+.jt{padding:22px 26px 26px}
+.jt small{display:inline-block;font-weight:700;color:var(--pet2);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.jt h3{font-size:23px}
+.jt p{color:var(--mute);margin:8px 0 0;font-size:15.5px}
+.gg{width:100%;max-width:320px;font-size:clamp(9px,4.2cqw,13px);background:#fff;border-radius:1em;padding:1em 1.1em;box-shadow:0 16px 34px -22px rgba(12,43,45,.45)}
+.gs{display:flex;align-items:center;gap:.6em;border:1px solid var(--line);border-radius:2em;padding:.5em .9em;color:#333;margin-bottom:.9em}
+.gs svg{width:1.1em;height:1.1em;stroke:#777;fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.gr{padding:.65em 0;border-top:1px solid #F0ECE4}
+.gr .gt{color:var(--mb);font-weight:600;font-size:1.15em}
+.gr .gu{color:#1F6B3A;font-size:.82em}
+.gr p{margin:.3em 0;color:#555;font-size:.88em;line-height:1.35}
+.gr .gm{font-size:.8em;color:#666}
+.gr.dim{opacity:.4}
+.jm .phone{width:min(205px,74%)}
+.jm .phone .scr{aspect-ratio:9/16}
+.jm .phone .ms{font-size:clamp(5px,4.4cqw,9px)}
+.cs{width:100%;max-width:290px;font-size:clamp(9px,4.2cqw,13px);display:grid;gap:.6em}
+.cb{display:flex;align-items:center;justify-content:center;gap:.5em;background:#fff;border:1px solid var(--line);border-radius:2em;padding:.85em;font-weight:600;color:var(--mb);position:relative}
+.cb svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cb.main{background:var(--mb);color:#fff;border-color:var(--mb)}
+.cb.main::after{content:"";position:absolute;inset:-4px;border-radius:2em;border:2px solid var(--mb);animation:ring 2.2s infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+.cm{background:#E3F2EA;border-radius:1.2em 1.2em 1.2em .3em;padding:.8em 1em;margin-top:.5em;line-height:1.4;color:#1d212b}
+.cm small{display:block;color:#5B6066;font-size:.8em;margin-bottom:.2em}
+@media(max-width:900px){.jg{grid-template-columns:minmax(0,1fr)}}
+
+/* care demo */
+.care{background:var(--sand)}
+.care .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}
+.chan button,.req button{font:500 15px "Instrument Sans",sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;text-align:left}
+.chan button[aria-pressed=true]{background:var(--pet);color:#fff;border-color:var(--pet)}
+.req{display:grid;gap:8px}
+.req button{border-radius:16px;padding:12px 16px;line-height:1.4}
+.req button:hover{border-color:var(--pet2)}
+.req button[aria-pressed=true]{border-color:var(--pet2);background:var(--tint)}
+.chat{margin-top:18px;display:grid;gap:10px;min-height:120px}
+.bub{max-width:92%;padding:12px 16px;border-radius:18px;line-height:1.45;font-size:15.5px;background:#fff;border:1px solid var(--line)}
+.bub.me{justify-self:end;background:#E3F2EA;border-color:#cfe6d8;border-bottom-right-radius:4px}
+.bub.us{border-bottom-left-radius:4px}
+.bub small{display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9AA0A6;margin-right:4px;animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-2px)}}
+.okr{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cstage{position:relative;display:flex;justify-content:center;padding-top:10px}
+.cstage .phone{width:min(300px,78vw)}
+.cstage .phone .ms{font-size:clamp(6px,4.2cqw,12px)}
+.stamp{position:absolute;bottom:14%;right:0;background:var(--pet);color:#fff;font-weight:700;padding:10px 16px;border-radius:12px;transform:rotate(-6deg) scale(.6);opacity:0;transition:.35s;box-shadow:0 12px 24px -10px rgba(0,0,0,.5)}
+.stamp.on{opacity:1;transform:rotate(-6deg) scale(1)}
+.stamp.ok{background:#1F4D33}
+.soon{margin-top:22px;padding:16px 18px;border-radius:16px;background:#fff;border:1px dashed #B9C9C6;font-size:15px;color:var(--mute)}
+.soon b{color:var(--pet)}
+@media(max-width:900px){.care .in{grid-template-columns:minmax(0,1fr)}}
+
+/* check */
+.qz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
+.q{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line)}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q span{flex:1}
+.q .yn{display:flex;gap:6px;flex:none}
+.q button{font:600 15px "Instrument Sans",sans-serif;min-width:62px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.q button[aria-pressed=true].y{background:#1F4D33;color:#fff;border-color:#1F4D33}
+.q button[aria-pressed=true].n{background:var(--cu);color:#fff;border-color:var(--cu)}
+.res{position:sticky;top:90px;padding:28px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.res .big{font-size:52px;font-weight:600;line-height:1;color:var(--pet);letter-spacing:-.02em}
+.res ul{margin:14px 0 0;padding-left:20px;color:var(--mute)}
+.res .btn{margin-top:18px}
+@media(max-width:860px){.qz{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+
+/* gallery */
+.gh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.gh .nav{display:flex;gap:8px}
+.gh .nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--pet);background:#fff;color:var(--pet);cursor:pointer;font-size:20px}
+.gal{display:flex;gap:22px;margin-top:34px;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.gal a{flex:0 0 min(82vw,520px);scroll-snap-align:start;text-decoration:none;display:block}
+.gal .fr{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 22px 44px -28px rgba(12,43,45,.5);transition:transform .25s}
+.gal a:hover .fr{transform:translateY(-5px)}
+.gal .cap{padding:14px 2px 0}
+.gal .cap b{display:block;font-size:18px;color:var(--pet)}
+.gal .cap span{color:var(--mute);font-size:15px}
+
+/* ki */
+.ki{background:linear-gradient(180deg,#FCFBF8,#F6F1E8)}
+.kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.k{padding:28px;border-radius:22px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.k h3{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:30px;letter-spacing:0;color:var(--pet)}
+.k p{color:var(--mute);margin:12px 0 18px}
+.k .ex{margin-top:auto;padding:12px 14px;border-radius:12px;background:var(--sand);font-size:14.5px;line-height:1.45}
+.k .ex b{display:block;color:var(--pet2);font-size:12.5px;margin-bottom:2px}
+.kcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px}
+@media(max-width:900px){.kg{grid-template-columns:minmax(0,1fr)}}
+
+/* voucher */
+.gs0{background:var(--sand)}
+.gsg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.vch{position:relative;padding:14px;border-radius:26px;background:var(--pet);color:#fff;transform:rotate(-1.5deg);box-shadow:0 40px 80px -40px rgba(12,43,45,.6)}
+.vch-in{border:2px dashed rgba(255,255,255,.45);border-radius:18px;padding:30px 28px;display:grid;gap:10px;justify-items:start}
+.vch small{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:#BFD9D3}
+.vch-big{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(38px,4.5vw,56px);line-height:1;letter-spacing:0}
+.vch-val{font-size:16px;color:#D9E7E3}.vch-val b{color:#fff}
+.vch p{margin:4px 0 8px;color:#D9E7E3;font-size:15.5px}
+.vch .btn.cu{background:#fff;color:var(--pet)}.vch .btn.cu:hover{background:#E6F0EE}
+.vch-code{font-size:12.5px;color:#BFD9D3;letter-spacing:.08em;margin-top:6px}
+.vch::before,.vch::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--sand);top:50%;margin-top:-14px}
+.vch::before{left:-14px}.vch::after{right:-14px}
+@media(max-width:900px){.gsg{grid-template-columns:minmax(0,1fr)}.vch{transform:none}}
+
+/* prices */
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.tog{display:inline-flex;flex-wrap:wrap;padding:5px;border-radius:999px;background:#fff;border:1.5px solid var(--pet)}
+.tog button{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--pet);font:600 15.5px "Instrument Sans",sans-serif;cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--pet);color:#fff}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:38px;align-items:stretch}
+.p{display:flex;flex-direction:column;padding:30px;border-radius:24px;background:var(--card);border:1px solid var(--line);position:relative}
+.p.hi{border:2px solid var(--pet);box-shadow:0 30px 60px -36px rgba(12,43,45,.6)}
+.p .for{color:var(--mute);font-size:15px;min-height:3em}
+.p .pr{margin:18px 0 2px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.p .big{font-size:50px;font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--pet)}
+.p .once{font-size:15px;color:var(--mute);min-height:1.6em}
+.p ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:9px;font-size:15.5px}
+.p li{padding-left:26px;position:relative}
+.p li::before{content:"";position:absolute;left:3px;top:.5em;width:10px;height:6px;border-left:2px solid var(--pet2);border-bottom:2px solid var(--pet2);transform:rotate(-45deg)}
+.p .btn{margin-top:auto}
+.badge{position:absolute;top:-14px;left:30px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--pet);color:#fff}
+@media(max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}.p .for{min-height:0}}
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;font-size:15px}
+.terms div{padding-top:14px;border-top:2px solid var(--line)}
+.terms b{display:block;color:var(--pet)}
+.terms span{color:var(--mute)}
+@media(max-width:820px){.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmp{margin-top:56px;padding:30px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.cmp h3{font-size:24px;margin-bottom:6px}
+.cmp .ph{margin-bottom:6px}
+.pch{display:inline-flex;gap:6px;flex-wrap:wrap}
+.pch button{font:600 14.5px "Instrument Sans",sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--pet);cursor:pointer}
+.pch button[aria-pressed=true]{background:var(--pet);color:#fff;border-color:var(--pet)}
+.rate{display:flex;align-items:center;gap:10px 14px;font-size:15px;color:var(--mute);flex-wrap:wrap;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--sand)}
+.rate b{color:var(--pet)}
+.rate span{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--pet)}
+.rate input{width:86px;min-height:44px;padding:8px 10px;font:600 16px "Instrument Sans",sans-serif;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--pet);text-align:right}
+.ct2{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:16px}
+.ct2 th,.ct2 td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.35}
+.ct2 th{font-weight:600;color:var(--pet);font-size:15px}
+.ct2 td:first-child{color:var(--mute)}
+.ct2 th:last-child,.ct2 td:last-child{background:var(--tint);font-weight:600;color:var(--pet)}
+.ct2 td small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin-top:2px}
+.ct2 tr.t td{font-weight:600;color:var(--pet)}
+.ct2 tr.t td:first-child{color:var(--pet);font-weight:500}
+.ct2 tr.tot td{border-bottom:0;padding-top:18px}
+.ct2 tr.tot td b{display:block;font-size:24px;letter-spacing:-.01em;line-height:1.1}
+.ct2 tr.tot td:last-child b{color:var(--pet2);font-size:28px}
+.ct2 tr.tot td small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-top:4px}
+.cmp .win2{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--tint);font-size:15.5px}
+.cmp .win2 b{color:var(--pet2)}
+@media(max-width:600px){.ct2{font-size:13px}.ct2 th,.ct2 td{padding:9px 5px}.ct2 tr.tot td b{font-size:18px}.ct2 tr.tot td:last-child b{font-size:20px}}
+
+/* switch offer */
+.swo{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.swo .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:36px;border-radius:8px;background:#E6E0D5;position:relative}
+.bar i b{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--pet2);color:#fff;display:flex;align-items:center;padding-left:10px;font-weight:700;white-space:nowrap}
+.bar.old i b{background:#8C9398}
+@media(max-width:820px){.swo .in{grid-template-columns:minmax(0,1fr)}}
+
+/* modules */
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;margin-top:30px}
+.mod{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.mod b{font-weight:600;white-space:nowrap;color:var(--pet)}
+@media(max-width:900px){.mods{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq{max-width:820px;margin:34px auto 0}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:18px;color:var(--pet);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-weight:400;color:var(--pet2);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:0 0 18px;max-width:68ch}
+
+/* about */
+.ab .in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ph0{aspect-ratio:4/5;border-radius:26px;background:#F1EDE5;position:relative;overflow:hidden;max-width:380px;box-shadow:0 30px 60px -36px rgba(12,43,45,.45)}
+.ph0 img{width:100%;height:100%;object-fit:cover}
+.pts{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+.pts li{display:grid;grid-template-columns:12em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.pts b{font-weight:600;color:var(--pet)}
+.pts span{color:var(--mute)}
+@media(max-width:820px){.ab .in{grid-template-columns:minmax(0,1fr)}.pts li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* contact */
+.ct{background:var(--sand)}
+.ct .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.ct dl{margin:26px 0 0;display:grid;gap:10px;font-size:19px}
+.ct dt{font-size:14px;color:var(--mute)}
+.ct dd{margin:0 0 6px;color:var(--pet);font-weight:600}
+form{display:grid;gap:14px;background:#fff;border:1px solid var(--line);padding:26px;border-radius:24px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px "Instrument Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#FCFBF8;color:var(--ink);min-height:48px}
+input:focus,select:focus,textarea:focus{border-color:var(--pet2)}
+textarea{min-height:96px;resize:vertical}
+#sent{display:none;padding:12px 14px;border-radius:12px;background:#E3F2EA;color:var(--pet)}
+@media(max-width:820px){.ct .in{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{color:var(--mute)}
+.chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px;color:var(--mute)}
+.chk input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--pet)}
+.chk a{color:var(--pet2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#sent.err{background:#FBE9E4;color:#7a2e14}
+</style>
+</head>
+<body>
+<nav><div class="in">
+<a class="logo" href="#top">Bakershill <span>Marketing</span></a>
+<ul><li><a href="#probieren">Ausprobieren</a></li><li><a href="#betreuung">Betreuung</a></li><li><a href="#check">Website-Check</a></li><li><a href="#arbeiten">Arbeiten</a></li><li><a href="#ki">Mehr mit KI</a></li><li><a href="#preise">Preise</a></li><li><a href="#gutschein">Gutschein</a></li></ul>
+<a class="btn cu" href="#kontakt">Erstgespräch</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="in">
+<h1>Schauen Sie zu, wie <em class="s">Ihre Website entsteht.</em></h1>
+<p class="lead">Firmenname eintippen, Branche wählen, fertig. So schnell sehen Sie, wie Ihr Auftritt aussehen kann. Den Rest übernehmen wir: Texte, Google, Domain, Mailadressen, Betreuung.</p>
+<div class="try" id="probieren">
+<div class="stage">
+<div class="win"><div class="bar3"><i></i><i></i><i></i><span id="url">www.ihr-betrieb.at</span></div>
+<div class="body"><div id="hv"></div>
+<div class="skel" id="skel" aria-hidden="true"><div><i style="height:1.2em;width:40%;margin-bottom:1.4em"></i><i style="height:2.6em;width:92%;margin-bottom:.8em"></i><i style="height:1em;width:70%;margin-bottom:1.4em"></i><i style="height:1.9em;width:36%"></i></div><i style="aspect-ratio:4/3"></i></div>
+</div></div>
+<div class="phone" id="hph" aria-hidden="true"><div class="scr" id="pv"></div></div>
+</div>
+<div class="hst" aria-live="polite"><span class="tm" id="tm"></span><span id="hs">Entwurf wird gebaut …</span><button type="button" id="again">Anderen Entwurf bauen</button></div>
+<div class="cfg">
+<label for="nm"><b>Jetzt Sie:</b> Ihr Firmenname<input id="nm" placeholder="z. B. Café Sonnenhof" maxlength="28" autocomplete="off"></label>
+<label for="br">Branche<select id="br"></select></label>
+<label>Farbe<span class="sw" id="sw"></span></label>
+</div>
+</div>
+<div class="cta"><a class="btn cu" href="#preise">Pakete und Preise</a><a class="btn ol" href="#kontakt">Kostenloses Erstgespräch</a></div>
+<div class="facts"><span><b>Ab 29 €</b> im Monat.</span><span><b>Texte, Domain, Mail</b> inklusive.</span><span><b>Änderungen</b> per Nachricht.</span></div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2 class="rv">Vom Googeln bis zum Anruf: <em class="s">so arbeitet Ihre Seite.</em></h2>
+<p class="lead rv" style="margin-top:14px">Ein Kunde sucht, findet Sie, versteht in fünf Sekunden, was Sie bieten, und meldet sich. Für genau diesen Weg bauen wir jede Seite. Hier mit Ihrem Beispiel von oben.</p>
+<div class="jg">
+<div class="jc rv"><div class="jm" id="j1"></div><div class="jt"><small>Schritt 1.</small><h3>Gefunden werden.</h3><p>Texte mit den Suchbegriffen Ihrer Kunden, schnelle Ladezeit, gepflegtes Google-Profil. Bei uns Grundausstattung, kein Extra.</p></div></div>
+<div class="jc rv"><div class="jm" id="j2"></div><div class="jt"><small>Schritt 2.</small><h3>In fünf Sekunden überzeugen.</h3><p>Ein Satz, der sagt, was Sie tun und für wen. Ein Foto, das Vertrauen schafft. Bewertungen, die man sieht, ohne zu suchen.</p></div></div>
+<div class="jc rv"><div class="jm" id="j3"></div><div class="jt"><small>Schritt 3.</small><h3>Mit einem Tipp erreichbar.</h3><p>Anrufen, WhatsApp oder Anfrage: ein Tipp, kein Suchen. Die Nachricht landet bei Ihnen am Handy, nicht im Spam.</p></div></div>
+</div>
+</div></section>
+
+<section class="band care" id="betreuung"><div class="in">
+<div>
+<h2 class="rv">Änderung? <em class="s">Eine Nachricht genügt.</em></h2>
+<p class="lead rv" style="margin-top:14px">Sie schreiben, rufen an oder sprechen eine Nachricht, wie es Ihnen gerade passt. Wir setzen um, Sie sehen die Vorschau am Handy und geben frei. Erst dann geht es online. Probieren Sie es aus.</p>
+<div class="chan" id="chan" role="group" aria-label="Wie Sie uns erreichen"></div>
+<div class="req" id="req" role="group" aria-label="Beispiel-Anliegen"></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="soon rv"><b>Bald rund um die Uhr:</b> Ihr persönlicher Website-Assistent nimmt Anliegen per WhatsApp und Telefon entgegen, auch um 22 Uhr. Sie geben die Vorschau frei, fertig.</div>
+</div>
+<div class="cstage"><div class="phone"><div class="scr" id="cv"></div></div><div class="stamp" id="stamp">Vorschau</div></div>
+</div></section>
+
+<section class="band" id="check"><div class="in">
+<h2 class="rv tc">Der <em class="s">60-Sekunden-Check</em> für Ihre Seite.</h2>
+<p class="lead c rv" style="margin-top:14px">Sechs ehrliche Fragen. Was Sie mit Nein beantworten, kostet Sie vermutlich gerade Anfragen.</p>
+<div class="qz">
+<div id="qs"></div>
+<div class="res" id="res"></div>
+</div>
+</div></section>
+
+<section class="band" id="arbeiten" style="background:var(--sand)"><div class="in">
+<div class="gh">
+<div><h2 class="rv">Arbeiten, <em class="s">die online sind.</em></h2>
+<p class="lead rv" style="margin:14px 0 0">Websites und Plattformen für eigene Unternehmen und für Kunden. Vom Traditionsverein bis zum Immobiliennetzwerk, jede auf ihr Publikum zugeschnitten.</p></div>
+<div class="nav"><button id="gp" aria-label="Zurück">‹</button><button id="gn" aria-label="Weiter">›</button></div>
+</div>
+<div class="gal scroll" id="gal" tabindex="0"></div>
+</div></section>
+
+<section class="band ki" id="ki"><div class="in">
+<h2 class="rv">Websites sind der Anfang. <em class="s">Mit KI geht heute fast alles.</em></h2>
+<p class="lead rv" style="margin-top:14px">Was vor zwei Jahren ein Agenturbudget gebraucht hat, machen wir heute für Kleinbetriebe. Sagen Sie uns, was Sie sich wünschen, wir sagen Ihnen, was es kostet.</p>
+<div class="kg" id="kg"></div>
+<div class="kcta rv"><a class="btn pe" href="#kontakt">Idee besprechen</a><span class="mini">Fixpreis vor Beginn, keine Überraschungen.</span></div>
+</div></section>
+
+<section class="band gs0" id="gutschein"><div class="in">
+<div class="gsg">
+<div>
+<h2 class="rv">Der KI-Optimierungs-Check. <em class="s">Eine Stunde, die sich auszahlt.</em></h2>
+<p class="lead rv" style="margin-top:14px">Sie führen den Betrieb und wissen genau, wo es hakt: zu viele Anrufe, zu viel Papier, zu wenig Zeit für Kunden. In einer Stunde schildern Sie mir Ihre Herausforderungen, vor Ort oder online. Ich zeige Ihnen, was sich davon mit KI erledigen lässt, und Sie bekommen einen unverbindlichen Vorschlag mit Fixpreis.</p>
+<ul class="pts rv">
+<li><b>Für wen?</b><span>Eigentümer, Geschäftsführer und Entscheider in Kleinbetrieben.</span></li>
+<li><b>Was Sie mitbringen.</b><span>Eine Stunde Zeit und die drei Dinge, die Sie im Alltag am meisten bremsen.</span></li>
+<li><b>Was Sie bekommen.</b><span>Einen konkreten Vorschlag, was KI für Sie übernehmen kann, mit Aufwand und Preis. Ohne Verpflichtung.</span></li>
+</ul>
+</div>
+<div class="vch rv">
+<div class="vch-in">
+<small>Gutschein.</small>
+<div class="vch-big">1 Stunde<br>KI-Beratung.</div>
+<div class="vch-val">Wert für Sie: <b>kostenlos</b> und unverbindlich.</div>
+<p>Vor Ort oder online. Sie schildern, ich schlage vor.</p>
+<a class="btn cu" href="#kontakt" data-fp="KI-Optimierungs-Check (Gutschein)">Gutschein einlösen</a>
+<span class="vch-code">Code: KI-CHECK.</span>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="preise"><div class="in">
+<div class="ph">
+<div><h2 class="rv">Faire Fixpreise. <em class="s">Keine Überraschungen.</em></h2>
+<p class="lead rv" style="margin:14px 0 0">Hosting, Domain, Mailadressen, Sicherheit, Updates, Impressum und Datenschutz sind immer dabei. Sie zahlen für eine Seite, die arbeitet, nicht für Technik.</p></div>
+<div class="tog" role="group" aria-label="Zahlungsart"><button id="t1" aria-pressed="true">Einmalbetrag und kleine Monatsrate</button><button id="t0" aria-pressed="false">0 € Startkosten</button></div>
+</div>
+<div class="pk" id="pk"></div>
+<div class="terms">
+<div><b>12 Monate Laufzeit.</b><span>Danach monatlich kündbar.</span></div>
+<div><b>Ihre Seite gehört Ihnen.</b><span>Bei Kündigung nehmen Sie Seite und Domain mit.</span></div>
+<div><b>Upgrade jederzeit.</b><span>Differenz zahlen, neue Monatsrate.</span></div>
+<div><b>Preise netto.</b><span>Zuzüglich 20 % USt.</span></div>
+</div>
+<div class="cmp rv">
+<div class="ph"><div><h3>Was Sie wirklich zahlen: in Euro und in Ihrer Zeit.</h3>
+<p class="mini" style="margin:0">Drei Wege zur Website über 3 Jahre. Wählen Sie Ihr Paket.</p></div>
+<div class="pch" id="pch" role="group" aria-label="Paket wählen"></div></div>
+<label class="rate" for="rate"><b>Was ist eine Stunde Ihrer Zeit wert?</b><span><input id="rate" type="number" value="60" min="0" max="500" step="10" inputmode="numeric"> € pro Stunde</span><span class="mini" style="font-weight:400">Selbstständige rechnen meist mit 60 bis 100 €.</span></label>
+<div class="scroll"><table class="ct2" id="cmp"></table></div>
+<div class="win2" id="win2"></div>
+<p class="mini" style="margin:14px 0 0">Rechenbeispiel über 3 Jahre mit mittleren Werten. Agentur: Erstellung laut Dr. Web und Herold (Stand 2026), Wartung 85 € im Monat, rund 30 Stunden Ihrer Zeit für Briefing, Texte liefern und Abstimmungen. Baukasten: Wix Core laut experte.de plus zwei Postfächer, rund 60 Stunden fürs Bauen plus etwa 2,5 Stunden im Monat für Pflege, Updates und Fehlersuche. Bakershill: Listenpreise, rund 4 Stunden für Erstgespräch und Freigaben. Zeitangaben sind Erfahrungswerte. Alle Preise netto.</p>
+</div>
+</div></section>
+
+<section class="band swo"><div class="in">
+<div>
+<h2>Schluss mit <em class="s">Baukasten-Basteln.</em></h2>
+<p class="lead" style="margin-top:14px">Sie haben eine Seite bei Wix, Jimdo oder einem anderen Baukasten und verbringen Abende damit? Wir übernehmen Ihre Inhalte, machen die Seite besser und kümmern uns ab sofort um alles.</p>
+<p style="font-size:21px;margin:0 0 6px;color:var(--pet)"><b>Umsteiger-Aktion: 0 € Startkosten</b>, 12 Monate 49 €, danach nur 29 € im Monat.</p>
+<p class="mini" style="margin:0 0 22px">Gilt für das Paket Start. Befristete Aktion, Preise netto.</p>
+<a class="btn pe" href="#kontakt">Umsteigen und abgeben</a>
+</div>
+<div class="bars" aria-label="Monatskosten im Vergleich">
+<div class="bar old"><span>Wix Core plus 2 Postfächer</span><i><b style="width:80%">ca. 38 € · selbst pflegen</b></i></div>
+<div class="bar"><span>Bakershill, Jahr 1</span><i><b style="width:100%">49 € · wir machen alles</b></i></div>
+<div class="bar"><span>Bakershill, ab Jahr 2</span><i><b style="width:60%">29 € · alles inklusive</b></i></div>
+<p class="mini" style="font-size:13px;margin:4px 0 0">Wix laut experte.de 24 bis 32 € (Core) plus Postfächer, zum Beispiel Google Workspace rund 7 € je Postfach. Stand 2026.</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:clamp(36px,5vw,72px)"><div class="in">
+<h2 class="rv">Mehr Wirkung, <em class="s">wenn Sie wollen.</em></h2>
+<div class="mods" id="mods"></div>
+</div></section>
+
+<section class="band ab" style="background:var(--sand)"><div class="in">
+<div class="ph0 rv"><img src="img/cb.jpg" alt="Christoph Bäckenberger" width="760" height="950" loading="lazy"></div>
+<div>
+<h2 class="rv">Hinter Bakershill Marketing <em class="s">stehe ich persönlich.</em></h2>
+<p class="lead rv" style="margin-top:14px">Christoph Bäckenberger. Marketing, Websites, Werbung und Video mache ich seit vielen Jahren, für meine eigenen Unternehmen und für Kunden. Ich weiß, was eine Seite leisten muss, weil ich selbst von meinen Seiten lebe.</p>
+<ul class="pts rv">
+<li><b>Unternehmer wie Sie.</b><span>Ich führe selbst mehrere Betriebe und kenne den Alltag, in dem für die eigene Website keine Zeit bleibt.</span></li>
+<li><b>Ein Ansprechpartner.</b><span>Sie reden mit mir, nicht mit einer Hotline. Kurze Wege, klare Antworten.</span></li>
+<li><b>Mit KI schneller.</b><span>Modernste Werkzeuge sparen Wochen an Arbeit. Diesen Vorteil geben wir im Preis an Sie weiter.</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="fragen"><div class="in">
+<h2 class="rv tc">Was Kunden uns <em class="s">zuerst fragen.</em></h2>
+<div class="faq rv" id="faq"></div>
+</div></section>
+
+<section class="band ct" id="kontakt"><div class="in">
+<div>
+<h2 class="rv">Bereit für <em class="s">mehr Anfragen?</em></h2>
+<p class="lead rv" style="margin-top:14px">Das Erstgespräch ist kostenlos und unverbindlich. Sie erfahren in 20 Minuten, was Ihre Seite bringen kann und was es kostet.</p>
+<dl><dt>E-Mail</dt><dd>cb@bakershill.group</dd><dt>Erstgespräch</dt><dd>Online oder telefonisch, wir melden uns bei Ihnen.</dd><dt>Standort</dt><dd>Graz, für ganz Österreich.</dd></dl>
+</div>
+<form id="f" method="post" action="kontakt.php" novalidate>
+<label for="fn">Name<input id="fn" name="name" required autocomplete="name"></label>
+<label for="fb">Betrieb<input id="fb" name="betrieb" autocomplete="organization"></label>
+<label for="ft">Telefon oder E-Mail<input id="ft" name="kontakt" required autocomplete="email"></label>
+<label for="fp">Interesse<select id="fp" name="interesse"><option>Noch unsicher, bitte beraten</option><option>Start</option><option>Business</option><option>Komplett</option><option>Umsteiger-Aktion</option><option>KI-Optimierungs-Check (Gutschein)</option></select></label>
+<label for="fm">Nachricht<textarea id="fm" name="nachricht"></textarea></label>
+<label class="chk"><input type="checkbox" name="dsgvo" value="1" required><span>Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<input type="hidden" name="ts" value="">
+<button class="btn cu" type="submit">Erstgespräch anfragen</button>
+<div id="sent" role="status"></div>
+</form>
+</div></section>
+
+<footer><div class="in">
+<span><b>Bakershill Marketing</b> · marketing.bakershill.group</span>
+<span>Bakershill Marketing ist eine Marke der Bakershill Group.</span>
+<span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+</div></footer>
+<script>
+{
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function typeIn(el,txt,ms,done,list){if(RM||!ms){el.textContent=txt;if(done)done();return}el.textContent='';let i=0;const go=()=>{el.textContent=txt.slice(0,++i);if(i<txt.length)list.push(setTimeout(go,ms));else if(done)done()};go()}
+
+/* ---- branches, colours, mini site ---- */
+const BR=[
+{n:'Friseur & Kosmetik',img:'salon',ci:4,ci2:7,v:1,fs:1,h2:'Ihr Look. Unsere Leidenschaft.',s2:'Schnitt, Farbe und Pflege mit Herz. Online buchen, entspannt kommen.',q:'friseur in der nähe',h:'Schön aussehen. Gut fühlen.',s:'Termine online, ohne Warten. Wir nehmen uns Zeit für Sie.',l:[['Schnitt & Farbe','Beratung inklusive'],['Styling','Für jeden Anlass'],['Pflege','Produkte, die wirken']],c:'Termin buchen',m:'Hallo! Haben Sie am Freitag noch einen Termin für Schnitt und Farbe frei?'},
+{n:'Installateur & Elektrik',img:'bad',ci:3,ci2:5,v:0,fs:2,h2:'Wenn es tropft, sind wir da.',s2:'Notdienst rund um die Uhr. Bad und Heizung aus einer Hand.',q:'installateur notdienst',h:'Schnell da. Sauber gemacht.',s:'Notdienst, Bad, Heizung. Ein Anruf genügt.',l:[['Notdienst','Rasch vor Ort'],['Bad & Heizung','Planung bis Montage'],['Wartung','Damit nichts ausfällt']],c:'Jetzt anrufen',m:'Guten Tag, bei uns tropft die Heizung. Können Sie heute noch vorbeikommen?'},
+{n:'Gasthaus & Café',img:'cafe',ci:1,ci2:6,v:2,fs:1,h2:'Wo man gern sitzen bleibt.',s2:'Frühstück, Kuchen, Mittagsteller. Hausgemacht, mitten im Ort.',q:'café mit gastgarten',h:'Guten Appetit.',s:'Regionale Küche, gemütliche Stube, Platz für Ihre Feier.',l:[['Speisekarte','Täglich frisch'],['Reservieren','Tisch sichern'],['Feiern','Bis 60 Personen']],c:'Tisch reservieren',m:'Hallo! Hätten Sie am Samstag um 19 Uhr einen Tisch für 6 Personen?'},
+{n:'Bau & Handwerk',img:'bau',ci:5,ci2:3,v:3,fs:2,h2:'Ihr Haus. Aus einer Hand.',s2:'Planen, bauen, sanieren. Mit festem Preis und festem Termin.',q:'baufirma einfamilienhaus',h:'Gebaut, wie versprochen.',s:'Vom ersten Gespräch bis zur Übergabe aus einer Hand.',l:[['Neubau','Schlüsselfertig'],['Sanierung','Alt wird neu'],['Beratung','Kostenlos vor Ort']],c:'Angebot anfragen',m:'Guten Tag, wir planen einen Zubau. Können Sie vorbeikommen und ein Angebot machen?'},
+{n:'Finanzierung & Beratung',img:'finanz',ci:3,ci2:0,v:0,fs:0,h2:'Rate runter, Ruhe rein.',s2:'Wir vergleichen die Banken für Sie und finden die Finanzierung, die passt.',q:'wohnkredit beratung',h:'Die passende Finanzierung.',s:'Unabhängig, transparent, persönlich.',l:[['Wohnkredit','Beste Konditionen'],['Umschuldung','Rate senken'],['Beratung','Kostenlos, unverbindlich']],c:'Termin vereinbaren',m:'Hallo, wir möchten ein Haus kaufen. Wann hätten Sie Zeit für eine Beratung?'},
+{n:'Praxis & Therapie',img:'praxis',ci:0,ci2:6,v:1,fs:0,h2:'Wieder beweglich werden.',s2:'Therapie mit Zeit für Sie. Termine online, kurze Wege.',q:'physiotherapie termin',h:'Zeit für Ihre Gesundheit.',s:'Termine online, kurze Wartezeiten, persönliche Betreuung.',l:[['Termine','Online buchen'],['Leistungen','Auf einen Blick'],['Anfahrt','Parkplätze vorhanden']],c:'Termin buchen',m:'Guten Tag, ich hätte gern einen Termin nächste Woche. Geht Dienstag Nachmittag?'},
+{n:'Geschäft & Shop',img:'shop',ci:0,ci2:4,v:3,fs:1,h2:'Schönes für daheim.',s2:'Handverlesen und regional. Im Geschäft oder online reservieren.',q:'geschenke geschäft öffnungszeiten',h:'Vorbeikommen oder reservieren.',s:'Was Sie online sehen, liegt im Geschäft für Sie bereit.',l:[['Sortiment','Immer aktuell'],['Reservieren','Abholen, wann Sie wollen'],['Öffnungszeiten','Auch samstags']],c:'Jetzt reservieren',m:'Hallo! Ist das Geschenkset von Ihrer Seite noch da? Ich würde es heute abholen.'},
+{n:'Immobilien',img:'immo',ci:2,ci2:0,v:2,fs:0,h2:'Was ist Ihre Immobilie wert?',s2:'Kostenlose Bewertung, persönliche Beratung, Verkauf ohne Stress.',q:'wohnung verkaufen',h:'Ihre Immobilie in guten Händen.',s:'Bewerten, beraten, vermitteln. In Ihrer Region.',l:[['Verkaufen','Zum besten Preis'],['Bewerten','Kostenlos online'],['Vermieten','Ohne Aufwand']],c:'Bewertung starten',m:'Guten Tag, wir überlegen zu verkaufen. Was ist unsere Wohnung wert?'}];
+const COL=[['Petrol','#0C2B2D','#1D5C58'],['Kaffee','#5A3A28','#B0532B'],['Waldgrün','#1F4D33','#C9A24A'],['Nachtblau','#13284B','#D28A3C'],['Bordeaux','#5A1E2A','#C9A24A'],['Anthrazit','#24272B','#C84B2F'],['Salbei','#3E5F4E','#D9A441'],['Pflaume','#4A2B4F','#D28A3C']];
+const H={name:'',br:BR[2],colSel:null,v:BR[2].v,fs:BR[2].fs,alt:0,colAlt:0};
+const col=()=>H.colSel||COL[H.colAlt?H.br.ci2:H.br.ci];
+const HD=()=>H.alt?[H.br.h2,H.br.s2]:[H.br.h,H.br.s];
+const slug=n=>(n.trim()||'ihr-betrieb').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'ihr-betrieb';
+function site(st,ph,on){
+const b=st.br,c=st.col||col(),name=st.name.trim()||'Ihr Betrieb',o=on?' on':'',v=st.v??H.v,fs=st.fs??H.fs,[hl,sl]=(st.alt??H.alt)?[b.h2,b.s2]:[b.h,b.s];
+const svc=b.l.map(x=>`<div class="ms-card b${o}"><b>${esc(x[0])}.</b>${esc(x[1])}.</div>`).join('');
+return `<div class="ms${ph?' ph':''} fs${fs}" style="--mb:${c[1]};--ma:${c[2]}">
+${st.banner?`<div class="ms-banner b on">${esc(st.banner)}</div>`:''}
+${st.tel?`<div class="ms-tel b on">Jetzt anrufen: 0316 00 00 00</div>`:''}
+<div class="ms-nav b${o}"><span class="ms-logo">${esc(name)}</span><span class="ms-links">Leistungen · Über uns · Kontakt</span><span class="ms-cta">${esc(b.c)}</span></div>
+<div class="ms-hero v${v}"><div class="ms-h"><small class="b${o}">${esc(b.n)}</small><h4 class="b${o}">${esc(hl)}</h4><p class="b${o}">${esc(sl)}</p><div class="b${o}"><span class="ms-cta">${esc(b.c)}</span> <span class="ms-cta ol">Anrufen</span></div></div>
+<div class="ms-img b${o}${st.photo?' new':''}"><img src="img/b-${b.img}.jpg" alt="" width="800" height="600"><small>${st.photo?'Neues Foto':'Ihr Foto'}</small></div></div>
+<div class="ms-row">${svc}</div>
+<div class="ms-foot b${o}"><span><b>Öffnungszeiten</b><br>${esc(st.hours||'Mo bis Fr 8 bis 18 Uhr')}.</span><span><b>Google</b><br><span class="ms-stars">★★★★★</span> Ihre Bewertungen.</span><span><b>Kontakt</b><br>Telefon · WhatsApp · Mail</span></div></div>`}
+
+/* ---- hero: the site builds itself ---- */
+const hv=$('#hv'),pv=$('#pv'),hs=$('#hs'),tm=$('#tm'),skel=$('#skel'),hph=$('#hph');
+let timers=[],tick=null;
+const wait=(fn,ms)=>timers.push(setTimeout(fn,ms));
+const secs=t=>t.toFixed(1).replace('.',',');
+function drawHero(anim){
+timers.forEach(clearTimeout);timers=[];clearInterval(tick);
+$('#url').textContent='www.'+slug(H.name)+'.at';
+pv.innerHTML=site(H,true,true);
+if(!anim||RM){hv.innerHTML=site(H,false,true);skel.classList.add('off');hph.classList.add('in');tm.textContent='';hs.innerHTML='So könnte Ihre Seite aussehen. Ändern Sie unten Name, Branche oder Farbe.';return}
+hv.innerHTML=site(H,false,false);
+skel.classList.remove('off');hph.classList.remove('in');
+const t0=performance.now();tm.textContent='0,0 s';hs.textContent='Entwurf wird gebaut …';
+tick=setInterval(()=>{tm.textContent=secs((performance.now()-t0)/1000)+' s'},80);
+const on=sel=>hv.querySelectorAll(sel).forEach(e=>e.classList.add('on'));
+const logo=hv.querySelector('.ms-logo'),h4=hv.querySelector('.ms-h h4'),logoTxt=logo.textContent,h4Txt=h4.textContent;
+let t=750;
+wait(()=>skel.classList.add('off'),t);
+wait(()=>{on('.ms-nav');hs.textContent='Name und Logo …';typeIn(logo,logoTxt,55,null,timers)},t+150);
+t+=150+55*logoTxt.length+350;
+wait(()=>{on('.ms-img');hs.textContent='Foto ausgewählt …'},t);
+t+=550;
+wait(()=>{on('.ms-h small');on('.ms-h h4');hs.textContent='Texte geschrieben …';typeIn(h4,h4Txt,38,null,timers)},t);
+t+=38*h4Txt.length+250;
+wait(()=>{on('.ms-h p');on('.ms-h > div')},t);
+t+=550;
+wait(()=>{hs.textContent='Leistungen angelegt …'},t);
+hv.querySelectorAll('.ms-card').forEach((e,i)=>wait(()=>e.classList.add('on'),t+i*180));
+t+=3*180+450;
+wait(()=>{on('.ms-foot');hs.textContent='Google-Profil und Bewertungen verbunden …'},t);
+t+=800;
+wait(()=>{clearInterval(tick);const s=secs((performance.now()-t0)/1000);tm.textContent='';hs.innerHTML=`Fertig in <b>${s} Sekunden</b>. Gefällt es Ihnen? Dann machen wir es echt. Nicht Ihr Stil? Ein Klick baut einen ganz anderen Entwurf.`;hph.classList.add('in')},t);
+}
+function markSw(){const c=col();[...$('#sw').children].forEach(x=>x.setAttribute('aria-pressed',COL[+x.dataset.i]===c))}
+function redraw(anim){drawHero(anim);drawCare();drawJourney();markSw()}
+$('#br').innerHTML=BR.map((b,i)=>`<option value="${i}"${b===H.br?' selected':''}>${esc(b.n)}</option>`).join('');
+$('#sw').innerHTML=COL.map((c,i)=>`<button type="button" style="background:${c[1]}" aria-label="${esc(c[0])}" aria-pressed="false" data-i="${i}"></button>`).join('');
+$('#nm').addEventListener('input',e=>{H.name=e.target.value;redraw(false)});
+$('#br').addEventListener('change',e=>{H.br=BR[+e.target.value];H.colSel=null;H.v=H.br.v;H.fs=H.br.fs;H.alt=0;H.colAlt=0;redraw(true)});
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;H.colSel=COL[+b.dataset.i];redraw(false)});
+$('#again').addEventListener('click',()=>{H.v=(H.v+1)%4;H.fs=(H.fs+1)%3;H.alt=1-H.alt;if(!H.colSel)H.colAlt=1-H.colAlt;redraw(true)});
+
+/* ---- journey ---- */
+function drawJourney(){
+const b=H.br,c=col(),name=H.name.trim()||'Ihr Betrieb',u='www.'+slug(H.name)+'.at',[hl,sl]=HD();
+$('#j1').innerHTML=`<div class="gg" style="--mb:${c[1]}"><div class="gs"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>${esc(b.q)}</div>
+<div class="gr"><div class="gt">${esc(name)}</div><div class="gu">${u}</div><p>${esc(hl)} ${esc(sl)}</p><div class="gm"><span class="ms-stars">★★★★★</span> Bewertungen · Geöffnet · ${esc(b.c)}</div></div>
+<div class="gr dim"><div class="gt">Mitbewerber ohne Pflege</div><div class="gu">www.irgendwer.at</div><p>Seite zuletzt 2019 aktualisiert …</p></div></div>`;
+$('#j2').innerHTML=`<div class="phone"><div class="scr">${site(H,true,true)}</div></div>`;
+$('#j3').innerHTML=`<div class="cs" style="--mb:${c[1]}"><div class="cb main"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Anrufen</div><div class="cb">WhatsApp schreiben</div><div class="cb">Anfrage senden</div>
+<div class="cm"><small>Neue Anfrage · heute, 18:42</small>${esc(b.m)}</div></div>`;
+}
+
+/* ---- care demo ---- */
+const C={banner:'',hours:'',photo:false,tel:false};
+const CH=['per WhatsApp','per Anruf','per E-Mail','als Sprachnachricht'];
+const REQ=[
+{t:'Ab Jänner haben wir Mo bis Fr 8 bis 17 Uhr offen, Samstag 9 bis 12.',a:()=>{C.hours='Mo bis Fr 8 bis 17 Uhr, Sa 9 bis 12 Uhr'},h:'.ms-foot span:first-child',r:'Öffnungszeiten sind auf der Seite und im Google-Profil geändert.'},
+{t:'Bitte eine Weihnachtsaktion auf die Seite: 10 % auf alle Gutscheine bis 24.12.',a:()=>{C.banner='Weihnachtsaktion: 10 % auf alle Gutscheine bis 24.12.'},h:'.ms-banner',r:'Die Aktion steht ganz oben auf der Seite.'},
+{t:'Wir sind von 24.12. bis 6.1. auf Betriebsurlaub.',a:()=>{C.banner='Betriebsurlaub von 24.12. bis 6.1. Ab 7.1. sind wir wieder für Sie da.'},h:'.ms-banner',r:'Urlaubshinweis ist drin, Google-Profil gleich mit angepasst.'},
+{t:'Anbei ein neues Teamfoto, bitte austauschen.',a:()=>{C.photo=true},h:'.ms-img',r:'Foto getauscht und fürs Handy optimiert.'},
+{t:'Unsere Telefonnummer soll ganz oben sichtbar sein.',a:()=>{C.tel=true},h:'.ms-tel',r:'Die Nummer steht jetzt in der Kopfzeile, am Handy als Anruf-Knopf.'}];
+let chan=0,careT=[];
+const cv=$('#cv'),chat=$('#chat'),stamp=$('#stamp');
+function drawCare(){cv.innerHTML=site({...H,...C},true,true)}
+$('#chan').innerHTML=CH.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${c}</button>`).join('');
+$('#req').innerHTML=REQ.map((r,i)=>`<button type="button" aria-pressed="false" data-i="${i}">„${esc(r.t)}“</button>`).join('')+`<button type="button" data-i="-1" style="color:var(--mute)">Zurücksetzen</button>`;
+$('#chan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chan=+b.dataset.i;[...$('#chan').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#req').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+careT.forEach(clearTimeout);careT=[];stamp.className='stamp';
+[...$('#req').children].forEach(x=>x.setAttribute('aria-pressed',x===b&&i>=0));
+if(i<0){C.banner='';C.hours='';C.photo=false;C.tel=false;chat.innerHTML='';drawCare();return}
+const r=REQ[i];
+chat.innerHTML=`<div class="bub me"><small>Sie, ${CH[chan]}</small><span id="typ"></span></div>`;
+typeIn($('#typ'),r.t,18,()=>{
+chat.insertAdjacentHTML('beforeend',`<div class="bub us" id="rep"><small>Bakershill Marketing</small><span class="dots"><i></i><i></i><i></i></span></div>`);
+careT.push(setTimeout(()=>{
+r.a();drawCare();const h=cv.querySelector(r.h);if(h)h.classList.add('hl');
+stamp.textContent='Vorschau';stamp.className='stamp on';
+$('#rep').innerHTML=`<small>Bakershill Marketing</small>Erledigt. ${esc(r.r)} Hier die Vorschau. Passt das so?<div class="okr"><button type="button" class="btn sm cu" id="okb">Ja, freigeben</button><button type="button" class="btn sm ol" id="nob">Noch etwas ändern</button></div>`;
+$('#okb').onclick=()=>{$('#rep .okr').remove();cv.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));stamp.textContent='Online';stamp.className='stamp on ok';
+chat.insertAdjacentHTML('beforeend',`<div class="bub me"><small>Sie</small>Ja, passt.</div><div class="bub us"><small>Bakershill Marketing</small>Ist online. Mehr war nicht zu tun.</div>`)};
+$('#nob').onclick=()=>{$('#rep .okr').remove();chat.insertAdjacentHTML('beforeend',`<div class="bub me"><small>Sie</small>Bitte etwas größer.</div><div class="bub us"><small>Bakershill Marketing</small>Gern, kommt gleich. Wir ändern, bis es passt. Erst dann geht es online.</div>`)};
+},RM?0:1100));
+},careT);
+});
+
+/* ---- check ---- */
+const QS=[
+['Sieht Ihre Seite am Handy gut aus und lädt in wenigen Sekunden?','Mehr als die Hälfte Ihrer Besucher kommt vom Handy. Dort entscheidet sich, ob jemand bleibt.'],
+['Steht auf der Startseite in einem Satz, was Sie tun und für wen?','Besucher geben Ihnen fünf Sekunden. Ein klarer Satz hält sie auf der Seite.'],
+['Kann man Sie mit einem Tipp anrufen oder anschreiben?','Jeder Klick zwischen Interesse und Kontakt kostet Anfragen.'],
+['Sind Öffnungszeiten, Preise und Fotos aktuell?','Veraltete Angaben wirken wie ein geschlossenes Geschäft.'],
+['Ist Ihr Google-Unternehmensprofil gepflegt und mit der Seite verbunden?','Viele Kunden sehen zuerst Google, nicht Ihre Seite. Beides muss zusammenpassen.'],
+['Haben Sie eine eigene Domain und eine Mailadresse mit Ihrem Namen?','Eine Gratisadresse wirkt wie ein Hobby. Der eigene Name schafft Vertrauen.']];
+const A=QS.map(()=>null);
+const qs=$('#qs'),res=$('#res');
+qs.innerHTML=QS.map((q,i)=>`<div class="q"><span>${esc(q[0])}</span><span class="yn"><button type="button" class="y" data-i="${i}" data-v="1" aria-pressed="false">Ja</button><button type="button" class="n" data-i="${i}" data-v="0" aria-pressed="false">Nein</button></span></div>`).join('');
+function drawRes(){
+const done=A.filter(a=>a!==null).length,no=A.filter(a=>a===0).length;
+if(done<QS.length){res.innerHTML=`<div class="mini">Ihr Ergebnis:</div><div class="big">${done} / ${QS.length}</div><p style="color:var(--mute);margin-top:8px">${done?'Noch '+(QS.length-done)+' Frage'+(QS.length-done>1?'n':'')+'.':'Beantworten Sie die sechs Fragen, das Ergebnis erscheint hier.'}</p>`;return}
+const tips=QS.filter((q,i)=>A[i]===0).map(q=>`<li>${esc(q[1])}</li>`).join('');
+let v,p;
+if(no<=1){v='Ihre Seite ist gut aufgestellt.';p='Wenn Sie die Pflege abgeben wollen, reicht das Paket Start.'}
+else if(no<=3){v='Da steckt Potenzial drin.';p='Mit dem Paket Business holen wir die offenen Punkte in einem Zug nach.'}
+else{v='Zeit für einen Neustart.';p='Mit Komplett oder der Umsteiger-Aktion bekommen Sie eine Seite, die alle sechs Punkte erfüllt.'}
+res.innerHTML=`<div class="mini">Ihr Ergebnis:</div><div class="big">${no} offen.</div><p style="font-weight:600;color:var(--pet);margin:8px 0 0">${v}</p><p style="color:var(--mute);margin:4px 0 0">${p}</p>${tips?`<ul>${tips}</ul>`:''}<a class="btn cu" href="#kontakt">Darüber reden</a>`}
+qs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;A[+b.dataset.i]=+b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRes()});
+drawRes();
+
+/* ---- gallery ---- */
+const W=[
+['wagner','Österreichische Richard Wagner Gesellschaft','Kulturverein in Graz. Mitgliederbereich, Veranstaltungen, Opernreisen.','wagner-graz.org'],
+['glg','Green Living Gardens','Kleingartenanlagen in Österreich. Vormerkung, Projekte, Beteiligung.','green-living-gardens.org'],
+['idc','Immobilien Deal Club','Netzwerkplattform für Immobilienprofis, zweisprachig, mit Mitgliederbereich.','idc.immo'],
+['popup','AKTIVIT Pop-up Schaufenster','Werbeflächen in leerstehenden Innenstadtlagen. Standorte und Preise.','aktivit.network'],
+['annen58','Annen58','Coworking-Büros in Graz. Ein Preis, alles drin.','annen58.at'],
+['aktivit','AKTIVIT Immobilien','Maklerseite mit Online-Bewertung und Advisory-Bereich.','aktivit.org'],
+['ify','ImmoFindsYou','Plattform, auf der die Immobilie den Käufer findet.','immofindsyou.at'],
+['bakershill','Bakershill Group','Dachmarke. Reduziert, dunkel, englisch.','bakershill.group']];
+const gal=$('#gal');
+gal.innerHTML=W.map(w=>`<a href="https://${w[3]}" target="_blank" rel="noopener"><div class="fr"><div class="bar3"><i></i><i></i><i></i><span>${w[3]}</span></div><img src="img/${w[0]}.jpg" alt="Startseite ${esc(w[1])}" loading="lazy" width="1000" height="459"></div><div class="cap"><b>${esc(w[1])}</b><span>${esc(w[2])}</span></div></a>`).join('');
+const step=()=>gal.querySelector('a').getBoundingClientRect().width+22;
+$('#gn').onclick=()=>gal.scrollBy({left:step(),behavior:RM?'auto':'smooth'});
+$('#gp').onclick=()=>gal.scrollBy({left:-step(),behavior:RM?'auto':'smooth'});
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#gn').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#gp').click()}});
+
+/* ---- prices ---- */
+const P=[
+{n:'Start',f:'Ich brauche einfach eine gute Seite, die online ist.',e:490,m:29,o:72,l:['Onepager, 1 Entwurf','Texte schreiben wir','Für Google optimiert','Kontaktformular, Anruf- und WhatsApp-Knopf','Google-Profil einrichten','1 Domain, 3 Mailadressen','3 Änderungen pro Monat']},
+{n:'Business',f:'Kleinbetrieb mit mehreren Leistungen, will manches auch selbst pflegen.',e:990,m:49,o:135,hi:1,l:['Bis 6 Unterseiten, 3 Entwürfe zur Wahl','Texte schreiben wir','Für Google optimiert, jede Unterseite','Anfrageformular in Schritten','Selbst pflegen inklusive','Google-Profil mit Bewertungen','1 Domain, 10 Mailadressen','10 Änderungen pro Monat','Kurzbericht je Quartal']},
+{n:'Komplett',f:'Wir kümmern uns um alles, laufend.',e:1490,m:79,o:209,l:['Bis 10 Unterseiten, 3 Entwürfe zur Wahl','Für Google optimiert, jede Unterseite','1 Sonderfunktion, z. B. Rechner oder Terminbuchung','Logo-Auffrischung','Google-Profil laufend gepflegt','1 Domain, 25 Mailadressen','Änderungen unbegrenzt (fair use)','Monatlicher Kurzbericht']}];
+const eur=n=>Math.round(n).toLocaleString('de-AT')+' €';
+const pk=$('#pk');
+function draw(w){pk.innerHTML=P.map(p=>`<div class="p${p.hi?' hi':''}">${p.hi?'<span class="badge">Meistgewählt.</span>':''}<h3>${p.n}.</h3><div class="for">${p.f}</div>
+<div class="pr"><span class="big">${eur(w?p.m:p.o)}</span><span>im Monat.</span></div>
+<div class="once">${w?'Plus einmalig '+eur(p.e)+'.':'0 € Startkosten, ab Monat 13 nur '+eur(p.m)+'.'}</div>
+<ul>${p.l.map(x=>`<li>${x}.</li>`).join('')}</ul><a class="btn ${p.hi?'cu':'ol'}" href="#kontakt">${p.n} anfragen</a></div>`).join('')}
+const b1=$('#t1'),b0=$('#t0');
+b1.onclick=()=>{b1.setAttribute('aria-pressed','true');b0.setAttribute('aria-pressed','false');draw(1)};
+b0.onclick=()=>{b0.setAttribute('aria-pressed','true');b1.setAttribute('aria-pressed','false');draw(0)};
+draw(1);
+
+/* ---- comparison with time ---- */
+const AG=[{e:'1.500 bis 2.500 €',mid:2000},{e:'3.000 bis 8.000 €',mid:5500},{e:'3.000 bis 8.000 €',mid:5500}];
+const CHG=['3 pro Monat inklusive','10 pro Monat inklusive','unbegrenzt inklusive'];
+const MAIL=['1 Domain, 3 Mailadressen','1 Domain, 10 Mailadressen','1 Domain, 25 Mailadressen'];
+const AGH=30,WXH=150,BSH=4;
+const rnd=n=>'rund '+eur(Math.round(n/100)*100);
+let cmpI=1;
+function drawCmp(i){
+cmpI=i;const p=P[i],ag=AG[i],rate=Math.min(500,Math.max(0,+$('#rate').value||0));
+const agM=ag.mid+36*85,wxM=36*42,bsM=p.e+36*p.m,agZ=AGH*rate,wxZ=WXH*rate,bsZ=BSH*rate;
+const rows=[
+['Erstellung einmalig',ag.e,'0 €',eur(p.e)],
+['Monatlich','20 bis 150 € Wartung','24 bis 32 € plus Mail',eur(p.m)+', alles drin'],
+['Texte','meist extra','Sie selbst','wir schreiben sie'],
+['Domain und Mailadressen','extra','Mail extra',MAIL[i]],
+['Änderungen','60 bis 250 € je Stunde','Sie selbst, abends',CHG[i]],
+['Google-Profil','extra','Sie selbst','inklusive'],
+['Ihre Zeit in 3 Jahren',`ca. ${AGH} Stunden<small>Briefing, Texte liefern, Abstimmungen</small>`,`ca. ${WXH} Stunden<small>bauen, texten, Bilder, Updates, Fehler suchen</small>`,`ca. ${BSH} Stunden<small>Erstgespräch und Freigaben</small>`]];
+$('#cmp').innerHTML=`<thead><tr><th></th><th>Agentur</th><th>Baukasten selbst</th><th>Bakershill ${p.n}</th></tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}
+<tr class="t"><td>Geld in 3 Jahren</td><td>${rnd(agM)}</td><td>${rnd(wxM)}</td><td>${eur(bsM)}</td></tr>
+<tr class="t"><td>Ihre Zeit, mit ${eur(rate)} je Stunde</td><td>${rnd(agZ)}</td><td>${rnd(wxZ)}</td><td>${eur(bsZ)}</td></tr>
+<tr class="tot"><td>Zusammen</td><td><b>${rnd(agM+agZ)}</b><small>plus Zusatzleistungen</small></td><td><b>${rnd(wxM+wxZ)}</b><small>plus Ihre Abende</small></td><td><b>${eur(bsM+bsZ)}</b><small>alles inklusive</small></td></tr></tbody>`;
+const svW=wxM+wxZ-bsM-bsZ,svA=agM+agZ-bsM-bsZ;
+$('#win2').innerHTML=`Gegenüber dem Baukasten sparen Sie in 3 Jahren rund <b>${eur(Math.round(svW/100)*100)}</b> und <b>${WXH-BSH} Stunden</b> Ihrer Zeit. Gegenüber einer Agentur rund <b>${eur(Math.round(svA/100)*100)}</b>, und Texte, Mail, Google-Profil und Änderungen sind schon drin.${i===0?' Umsteiger von Wix und Co. zahlen mit der <b>Umsteiger-Aktion</b> in 3 Jahren '+eur(12*49+24*29)+'.':''}`;
+[...$('#pch').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+$('#pch').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${p.n}</button>`).join('');
+$('#pch').addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawCmp(+b.dataset.i)});
+$('#rate').addEventListener('input',()=>drawCmp(cmpI));
+drawCmp(1);
+
+/* ---- ki ---- */
+const K=[
+['Individuelle Software.','Mitgliederbereich, Reservierungssystem, Kundenportal oder ein internes Werkzeug, genau für Ihren Ablauf gebaut. Kein Abo für Funktionen, die Sie nie brauchen.','Netzwerkplattform mit Mitgliederbereich und zwei Sprachen: idc.immo.'],
+['Service-Agents.','Ein KI-Assistent, der Anfragen beantwortet, Termine aufnimmt und Fragen zu Ihren Leistungen klärt. Am Telefon und per WhatsApp, auch nachts.','Produktfoto per WhatsApp schicken, der Assistent stellt es frei und legt das Produkt im Shop an.'],
+['Marketing-Videos.','Erklärvideos mit professionellem Sprecher, Kurzvideos für Social Media, Produktfilme. Ohne Filmteam, ohne Drehtag.','Erklärvideo 490 €, fünf Kurzvideos 290 €, beides zusammen 690 €.'],
+['Social-Media-Aktionen.','Kampagnen, die Reichweite bringen, mit Inhalten, die wir laufend für Sie produzieren.','Eine unserer eigenen Aktionen erreicht rund 250.000 Impressionen im Monat.'],
+['Automatisierung.','Anfrage kommt herein, Angebot geht hinaus, Erinnerung folgt, Rechnung wird gestellt. Automatisch, ohne dass Sie am Computer sitzen.','Interessenten-Agent, der Suchprofile abgleicht und passende Angebote selbstständig verschickt.'],
+['Texte, Bilder, Drucksorten.','Logos, Folder, Inserate, Produktfotos freigestellt und optimiert, Texte in Ihrer Sprache. Alles aus einer Hand, im selben Stil wie Ihre Website.','Logo-Paket 450 €, Logo-Auffrischung 190 €, Folder und Inserate nach Aufwand.']];
+$('#kg').innerHTML=K.map(k=>`<div class="k rv"><h3>${k[0]}</h3><p>${k[1]}</p><div class="ex"><b>Beispiel:</b>${k[2]}</div></div>`).join('');
+
+/* ---- modules, faq ---- */
+const M=[['Sonderfunktion (Rechner, Terminbuchung)','290 €'],['Produktkatalog mit Reservierung','390 € + 10 €/Monat'],['Newsletter einrichten','190 €'],['Logo-Auffrischung','190 €'],['Logo-Paket','450 €'],['Erklärvideo','490 €'],['5 Kurzvideos für Social Media','290 €'],['Video-Kombi','690 €'],['Onlineshop, Drucksorten, Social Media','auf Anfrage']];
+$('#mods').innerHTML=M.map(m=>`<div class="mod"><span>${m[0]}</span><b>${m[1]}</b></div>`).join('');
+const FQ=[
+['Gehört mir die Website?','Ja. Seite und Domain laufen auf Ihren Namen. Wenn Sie kündigen, nehmen Sie beides mit.'],
+['Muss ich etwas Technisches machen?','Nein. Domain, Hosting, Mailadressen, Sicherheit, Updates und Backups erledigen wir. Sie bekommen fertige Zugangsdaten für Ihre Mails und sonst nichts zu tun.'],
+['Was zählt als Änderung?','Kleine Dinge wie Texte, Bilder, Öffnungszeiten, Preise oder Termine zählen als je ein Wunsch. Neue Unterseiten oder Funktionen machen wir zum Fixpreis, den Sie vorher kennen.'],
+['Wie lange bin ich gebunden?','12 Monate, danach monatlich kündbar. Wer die Variante mit 0 € Startkosten wählt, zahlt bei vorzeitigem Ende nur den offenen Rest des Einmalpreises.'],
+['Ich habe schon eine Seite bei Wix oder Jimdo.','Dann ist die Umsteiger-Aktion für Sie: Wir übernehmen Ihre Inhalte, 0 € Startkosten, und Sie zahlen weniger als heute für den Baukasten.'],
+['Werde ich damit bei Google gefunden?','Dafür bauen wir die Seite: saubere Struktur, schnelle Ladezeit, Texte mit den Suchbegriffen Ihrer Kunden, verbundenes Google-Unternehmensprofil. Für Ihren Ort und Ihre Leistung ist das meist der entscheidende Schritt. Wer mehr will, zum Beispiel Google-Werbung, bekommt ein eigenes Angebot.'],
+['Kann ich später ein größeres Paket nehmen?','Jederzeit. Sie zahlen die Differenz beim Einmalpreis und ab dann die neue Monatsrate.']];
+$('#faq').innerHTML=FQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* ---- misc ---- */
+const F=$('#f'),SENT=$('#sent'),DRAFT=!!document.querySelector('.draft');F.ts.value=Math.floor(Date.now()/1000);
+F.addEventListener('submit',async e=>{e.preventDefault();SENT.className='';
+if(!F.name.value.trim()||!F.kontakt.value.trim()){SENT.textContent='Bitte Name und Telefon oder E-Mail angeben.';SENT.className='err';SENT.style.display='block';return}
+if(!F.dsgvo.checked){SENT.textContent='Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.';SENT.className='err';SENT.style.display='block';return}
+if(DRAFT){SENT.textContent='Danke! Das ist ein Entwurf, hier wird nichts versendet. Auf der echten Seite melden wir uns rasch bei Ihnen.';SENT.style.display='block';return}
+const b=F.querySelector('button[type=submit]');b.disabled=true;
+try{const r=await fetch(F.action,{method:'POST',body:new FormData(F),headers:{Accept:'application/json'}});const j=await r.json();SENT.textContent=j.message;SENT.className=j.ok?'':'err';SENT.style.display='block';if(j.ok)F.reset()}
+catch{SENT.textContent='Senden fehlgeschlagen. Bitte schreiben Sie an cb@bakershill.group.';SENT.className='err';SENT.style.display='block'}
+b.disabled=false});
+document.querySelectorAll('a[data-fp]').forEach(a=>a.addEventListener('click',()=>{$('#fp').value=a.dataset.fp}));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+drawCare();drawJourney();markSw();
+drawHero(true);
+}
+</script>
+</body>
+</html>

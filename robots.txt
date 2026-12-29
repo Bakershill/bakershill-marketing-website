@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /kontakt.php
+Disallow: /danke.html
+Sitemap: https://marketing.bakershill.group/sitemap.xml
