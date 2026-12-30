@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 /* Kontaktformular marketing.bakershill.group
-   Einstellungen: Empfänger und Absender anpassen. Der Absender muss zu einer Domain
-   des IONOS-Vertrags gehören, sonst lehnt der IONOS-Mailserver die Mail ab
-   ("Sender address is not allowed"). Es werden darum mehrere Absender-Varianten probiert. */
+   Versand: 1. per SMTP mit eigenem IONOS-Postfach, wenn mail-config.php vorhanden ist (smtp.php, eingerichtet über mail-setup.php),
+            2. sonst bzw. als Ersatz PHP mail() über das IONOS-Systemkonto (lieferte am 30.12.2026 "535 Authentication credentials invalid").
+   Der Absender muss zu einer Domain des IONOS-Vertrags gehören. */
 $empfaenger = 'cb@bakershill.group';
 $absender   = 'website@marketing.bakershill.group'; // Subdomain im Vertrag
 $absender2  = 'cb@bakershill.group';                // Hauptdomain im Vertrag, Ersatz
@@ -60,13 +60,24 @@ $body = "Neue Anfrage über marketing.bakershill.group\n\n"
 $subject = '=?UTF-8?B?' . base64_encode($betreff . ': ' . $name) . '?=';
 $replyTo = $email !== '' ? "Reply-To: $email\r\n" : '';
 
-/* Versand: erst Subdomain-Absender mit Envelope (-f), dann Hauptdomain, dann ohne -f */
-$varianten = [
+$ok = false; $fehler = ''; $protokoll = [];
+
+/* 1. SMTP mit eigenem Postfach (mail-config.php liegt nur auf dem Webspace) */
+$cfgDatei = __DIR__ . '/mail-config.php';
+$cfg = is_file($cfgDatei) ? (include $cfgDatei) : null;
+if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) {
+    require_once __DIR__ . '/smtp.php';
+    [$ok, $info] = smtp_senden($cfg, $empfaenger, $betreff . ': ' . $name, $body, $email);
+    $protokoll[] = 'SMTP: ' . ($ok ? 'ok' : $info);
+    @file_put_contents($log, date('c') . ' SMTP (' . $cfg['user'] . '): ' . ($ok ? 'ok' : 'FEHLER ' . $info) . "\n", FILE_APPEND | LOCK_EX);
+}
+
+/* 2. Ersatz: PHP mail(), erst Subdomain-Absender mit Envelope (-f), dann Hauptdomain, dann ohne -f */
+$varianten = $ok ? [] : [
     [$absender,  "-f$absender"],
     [$absender2, "-f$absender2"],
     [$absender,  null],
 ];
-$ok = false; $fehler = ''; $protokoll = [];
 foreach ($varianten as $i => [$from, $param]) {
     $headers = "From: Bakershill Marketing Website <$from>\r\n" . $replyTo
              . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
