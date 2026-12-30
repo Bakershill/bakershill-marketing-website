@@ -137,23 +137,23 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 @media(prefers-reduced-motion:reduce){.ms .b{opacity:1;transform:none}}
 .ms-banner{background:var(--ma);color:#fff;text-align:center;padding:.55em 1em;font-size:.85em;font-weight:600}
 .ms-tel{background:#F6F4EF;color:var(--mb);text-align:center;padding:.45em 1em;font-size:.8em;font-weight:600}
-.ms-nav{display:flex;align-items:center;gap:1em;padding:1em 1.5em;border-bottom:1px solid #eee}
+.ms-nav{display:flex;align-items:center;gap:1em;padding:1em 1.5em;border-bottom:2px solid color-mix(in srgb,var(--ma) 30%,#fff)}
 .ms-logo{font-weight:700;font-size:1.15em;color:var(--mb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.3em}
 .ms-links{margin-left:auto;color:#667;font-size:.85em;white-space:nowrap}
 .ms-cta{display:inline-block;background:var(--ma);color:#fff;padding:.5em 1em;border-radius:2em;font-size:.82em;font-weight:600;white-space:nowrap}
 .ms-cta.ol{background:transparent;color:var(--mb);box-shadow:inset 0 0 0 1px var(--mb)}
 .ms-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5em;padding:1.8em 1.5em;align-items:center}
-.ms-h small{display:block;font-size:.78em;color:#777;margin-bottom:.4em}
+.ms-h small{display:block;font-size:.78em;color:var(--ma);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.4em}
 .ms-h h4{font-size:2.1em;line-height:1.05;margin:0 0 .4em;color:var(--mb);letter-spacing:-.01em;min-height:2.1em}
 .ms-h p{font-size:.92em;color:#555;margin:0 0 1em}
 .ms-img{aspect-ratio:4/3;border-radius:.9em;background:linear-gradient(150deg,var(--ma),var(--mb));position:relative;overflow:hidden}
 .ms-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .ms-img.new img{transform:scaleX(-1);filter:saturate(1.2) contrast(1.05)}
 .ms-img small{position:absolute;bottom:.6em;right:.8em;font-size:.72em;color:#fff;background:rgba(0,0,0,.35);padding:.2em .6em;border-radius:1em}
-.ms-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9em;padding:0 1.5em}
-.ms-card{background:#F6F4EF;border-radius:.7em;padding:1em;font-size:.86em;color:#555}
+.ms-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;padding:.4em 1.5em 0}
+.ms-card{position:relative;background:color-mix(in srgb,var(--ma) 7%,#fff);border:1px solid color-mix(in srgb,var(--ma) 18%,#fff);border-radius:.8em;padding:1.1em 1em 1em 1em;font-size:.86em;color:#555;box-shadow:0 .25em .9em rgba(12,43,45,.05)}.ms-card::before{content:"";display:block;width:1.3em;height:.28em;border-radius:1em;background:var(--ma);margin-bottom:.7em}.ms-card b{display:block;color:#1d212b;margin-bottom:.2em}
 .ms-card b{display:block;color:var(--mb);margin-bottom:.15em}
-.ms-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;padding:1.4em 1.5em 0;font-size:.8em;color:#555}
+.ms-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;padding:1.4em 1.5em 0;font-size:.8em;color:#555}.ms-foot b{color:var(--mb)}
 .ms-foot b{color:var(--mb)}
 .ms-stars{color:#E0A030;letter-spacing:.05em}
 .ms .hl{outline:.28em solid var(--cu);outline-offset:.2em;border-radius:.3em;animation:hlp 1.1s 3}
@@ -162,7 +162,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .ms.ph .ms-nav{padding:1.2em 1.2em .8em}
 .ms.ph .ms-hero{grid-template-columns:1fr;padding:1.2em;gap:1em}
 .ms.ph .ms-h h4{font-size:1.9em;min-height:0}
-.ms.ph .ms-row{grid-template-columns:1fr;padding:0 1.2em;gap:.6em}
+.ms.ph .ms-row{grid-template-columns:1fr;padding:.3em 1.2em 0;gap:.7em}
 .ms.ph .ms-foot{grid-template-columns:1fr;padding:1em 1.2em 0;gap:.6em}
 .ms.ph .ms-cta.ol{display:none}
 /* layout variants */
@@ -186,7 +186,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .ms.fs1 .ms-h h4,.ms.fs1 .ms-logo{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
 .ms.fs1 .ms-h h4{font-size:2.5em;min-height:1.8em}
 .ms.fs1 .ms-logo{font-size:1.35em}
-.ms.fs1 .ms-card{background:#fff;border:1px solid #ece8e0}
+.ms.fs1 .ms-card{background:#fff;border:1px solid color-mix(in srgb,var(--ma) 25%,#fff)}
 .ms.fs2 .ms-h h4{text-transform:uppercase;letter-spacing:.05em;font-size:1.75em;font-weight:800;min-height:2.5em}
 .ms.fs2 .ms-logo{text-transform:uppercase;letter-spacing:.12em;font-size:.95em}
 .ms.fs2 .ms-cta{border-radius:.3em}
@@ -195,10 +195,10 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .ms.ph.fs2 .ms-h h4{font-size:1.45em;min-height:0}
 
 /* journey */
-.jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:52px}
 .jc{border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
-.jm{background:var(--sand);padding:24px;min-height:270px;display:grid;place-items:center;container-type:inline-size}
-.jt{padding:22px 26px 26px}
+.jm{background:var(--sand);padding:26px;height:330px;display:grid;place-items:center;container-type:inline-size;overflow:hidden}
+.jt{padding:26px 28px 30px;flex:1;display:flex;flex-direction:column;gap:4px}
 .jt small{display:inline-block;font-weight:700;color:var(--pet2);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
 .jt h3{font-size:23px}
 .jt p{color:var(--mute);margin:8px 0 0;font-size:15.5px}
@@ -211,7 +211,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .gr p{margin:.3em 0;color:#555;font-size:.88em;line-height:1.35}
 .gr .gm{font-size:.8em;color:#666}
 .gr.dim{opacity:.4}
-.jm .phone{width:min(205px,74%)}
+.jm .phone{width:min(185px,66%)}
 .jm .phone .scr{aspect-ratio:9/16}
 .jm .phone .ms{font-size:clamp(5px,4.4cqw,9px)}
 .cs{width:100%;max-width:290px;font-size:clamp(9px,4.2cqw,13px);display:grid;gap:.6em}
@@ -325,15 +325,18 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 @keyframes grow{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes bob{50%{transform:translateY(-2.5px)}}
-@keyframes pulse{50%{transform:scale(1.18)}}
-.kic .cur{animation:blink 1s steps(1) infinite}
-.kic .gear{transform-box:fill-box;transform-origin:center;animation:spin 10s linear infinite}
-.kic .kb{transform-box:fill-box;transform-origin:center bottom;animation:grow 1.7s ease-in-out infinite;fill:currentColor;stroke:none}
-.kic .kb:nth-of-type(2){animation-delay:.25s}.kic .kb:nth-of-type(3){animation-delay:.5s}
-.kic .dt{fill:currentColor;stroke:none;animation:bob 1.2s ease-in-out infinite}
-.kic .dt:nth-of-type(2){animation-delay:.2s}.kic .dt:nth-of-type(3){animation-delay:.4s}
-.kic .ln{stroke-dasharray:30;stroke-dashoffset:30;animation:draw 2.2s ease-in-out infinite alternate;stroke:var(--cu)}
-.kic .ply{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.45)}}
+@keyframes prog{to{stroke-dashoffset:0}}
+.kic.live .pg{stroke-dasharray:12;stroke-dashoffset:12;animation:prog 1.6s linear infinite;stroke:var(--cu)}
+.kic.live{background:var(--pet);color:#fff;transition:background .5s,color .5s}.kic{transition:background .5s,color .5s}
+.kic.live .cur{animation:blink 1s steps(1) infinite}
+.kic.live .gear{transform-box:fill-box;transform-origin:center;animation:spin 10s linear infinite}
+.kic.live .kb{transform-box:fill-box;transform-origin:center bottom;animation:grow 1.7s ease-in-out infinite;fill:currentColor;stroke:none}
+.kic.live .kb:nth-of-type(2){animation-delay:.25s}.kic.live .kb:nth-of-type(3){animation-delay:.5s}
+.kic.live .dt{fill:currentColor;stroke:none;animation:bob 1.2s ease-in-out infinite}
+.kic.live .dt:nth-of-type(2){animation-delay:.2s}.kic.live .dt:nth-of-type(3){animation-delay:.4s}
+.kic.live .ln{stroke-dasharray:30;stroke-dashoffset:30;animation:draw 2.2s ease-in-out infinite alternate;stroke:var(--cu)}
+.kic.live .ply{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
 .kcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px}
 @media(max-width:900px){.kg{grid-template-columns:minmax(0,1fr)}}
 
@@ -472,10 +475,10 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 
 /* modules */
 .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
-.mod{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--line);transition:border-color .2s}
+.mod{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--line);transition:border-color .2s}
 .mod:hover{border-color:var(--pet2)}
-.mod span{font-size:15.5px}
-.mod b{font-weight:600;white-space:nowrap;color:var(--pet2);padding:5px 11px;border-radius:999px;background:var(--tint);font-size:14px}
+.mod span{font-size:15.5px;flex:1 1 150px;min-width:0}
+.mod b{font-weight:600;white-space:nowrap;margin-left:auto;color:var(--pet2);padding:5px 11px;border-radius:999px;background:var(--tint);font-size:14px}
 @media(max-width:900px){.mods{grid-template-columns:minmax(0,1fr)}}
 
 /* faq */
@@ -547,6 +550,21 @@ footer a{color:var(--mute)}
 @media(max-width:860px){.pho{grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.pht{border-radius:14px}.pht figcaption{padding:40px 12px 12px}.pht figcaption b{font-size:15px}.pht figcaption span{font-size:12.5px}}
 .swo-ph{margin:26px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:3/2;max-width:520px;background:rgba(255,255,255,.06)}
 .swo-ph img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* weitere Fotos */
+.pban{position:relative;height:clamp(300px,42vw,560px);overflow:hidden;background:var(--pet)}
+.pban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.pban .in{position:relative;height:100%;display:flex;align-items:flex-end;padding:0 max(5vw,16px) clamp(24px,4vw,48px)}
+.pban-card{background:rgba(252,251,248,.94);backdrop-filter:blur(6px);border-radius:18px;padding:18px 22px;max-width:540px;box-shadow:0 20px 50px -30px rgba(0,0,0,.5)}
+.pban-card b{display:block;font-size:clamp(19px,2vw,24px);line-height:1.2;color:var(--pet);margin-bottom:4px}
+.pban-card span{color:var(--mute);font-size:15px}
+.qside{display:grid;gap:18px;align-self:start;position:sticky;top:90px}
+.qside .res{position:static}
+.qph,.gph{margin:0;border-radius:22px;overflow:hidden;background:var(--sand)}
+.qph img,.gph img{width:100%;height:100%;object-fit:cover;display:block}
+.qph{aspect-ratio:4/3}
+.gph{aspect-ratio:3/2;margin-top:22px}
+@media(max-width:860px){.qside{position:static}.pban{height:clamp(240px,70vw,360px)}.pban-card{padding:14px 16px}.pban-card span{font-size:14px}}
 </style>
 </head>
 <body>
@@ -621,7 +639,7 @@ footer a{color:var(--mute)}
 <p class="lead c rv" style="margin-top:14px">Sechs ehrliche Fragen. Was Sie mit Nein beantworten, kostet Sie vermutlich gerade Anfragen.</p>
 <div class="qz">
 <div id="qs"></div>
-<div class="res" id="res"></div>
+<div class="qside"><figure class="qph rv"><img src="img/k-check.jpg" width="1200" height="900" alt="Inhaberin telefoniert am Laptop in ihrer Werkstatt." loading="lazy"></figure><div class="res" id="res"></div></div>
 </div>
 </div></section>
 
@@ -641,6 +659,11 @@ footer a{color:var(--mute)}
 <div class="kcta rv"><a class="btn pe" href="#kontakt">Idee besprechen</a><span class="mini">Fixpreis vor Beginn, keine Überraschungen.</span></div>
 </div></section>
 
+<section class="pban" aria-label="Stimmungsbild">
+<img src="img/k-banner.jpg" width="2000" height="1000" alt="Zwei Inhaber eines kleinen Geschäfts am Laptop, zufrieden." loading="lazy">
+<div class="in"><div class="pban-card rv"><b>Mehr Anfragen. Weniger Abende am Computer.</b><span>Daran messen wir jede Seite, die wir bauen.</span></div></div>
+</section>
+
 <section class="band gs0" id="gutschein"><div class="in">
 <div class="gsg">
 <div>
@@ -652,7 +675,7 @@ footer a{color:var(--mute)}
 <li><b>Was Sie bekommen.</b><span>Einen konkreten Vorschlag, was KI für Sie übernehmen kann, mit Aufwand und Preis. Ohne Verpflichtung.</span></li>
 </ul>
 </div>
-<div class="vch rv">
+<div class="gcol"><div class="vch rv">
 <div class="vch-in">
 <small>Gutschein.</small>
 <div class="vch-big">1 Stunde<br>KI-Beratung.</div>
@@ -662,6 +685,7 @@ footer a{color:var(--mute)}
 <span class="vch-code">Code: KI-CHECK.</span>
 </div>
 </div>
+<figure class="gph rv"><img src="img/k-beratung.jpg" width="1200" height="800" alt="Zwei Menschen besprechen etwas am Tablet in einem Café." loading="lazy"></figure>
 </div>
 </div></section>
 
@@ -693,7 +717,7 @@ footer a{color:var(--mute)}
 <p class="mini c rv" style="text-align:center;margin:14px auto 0;max-width:62ch">Schnitt über drei Jahre, alle Preise netto. Im ersten Jahr zahlen Sie wegen des Einmalbetrags mehr, danach weniger.</p>
 <details class="dtl rv"><summary>Die Rechnung im Detail über drei Jahre anzeigen.</summary>
 <div class="tbl"><div class="scroll"><table class="ct2" id="cmp"></table></div>
-<p class="mini" style="margin:14px 0 0">Rechenbeispiel über 3 Jahre mit mittleren Werten. Agentur: Erstellung laut Dr. Web und Herold (Stand 2026), Wartung 85 € im Monat, rund 30 Stunden Ihrer Zeit für Briefing, Texte liefern und Abstimmungen. Baukasten: Wix Core laut experte.de plus zwei Postfächer, rund 60 Stunden fürs Bauen plus etwa 2,5 Stunden im Monat für Pflege, Updates und Fehlersuche. Bakershill: Listenpreise, rund 4 Stunden für Erstgespräch und Freigaben. Zeitangaben sind Erfahrungswerte. Selbstständige rechnen ihre Stunde meist mit 60 bis 100 €. Alle Preise netto.</p></div>
+<p class="mini" id="cmpnote" style="margin:14px 0 0"></p></div>
 </details>
 </div></section>
 
@@ -922,7 +946,9 @@ careT.push(setTimeout(()=>{r.a();drawCare();const h=cv.querySelector(r.h);if(h)h
 $('#chan').innerHTML=CH.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${I[c.ic]}${c.n}</button>`).join('');
 $('#req').innerHTML=REQ.map((r,i)=>`<button type="button" aria-pressed="false" data-i="${i}">„${esc(r.t)}“</button>`).join('')+`<button type="button" data-i="-1" style="color:var(--mute)">Zurücksetzen</button>`;
 $('#chan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chan=+b.dataset.i;[...$('#chan').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
-if(cur.i<0)return;if(cur.st===0){careT.forEach(clearTimeout);careT=[];afterType()}else paint()});
+if(cur.i<0){startReq(0);return}if(cur.st===0){careT.forEach(clearTimeout);careT=[];afterType()}else paint()});
+function startReq(i){const b=$('#req').querySelector(`button[data-i="${i}"]`);if(b)b.click()}
+if('IntersectionObserver' in window){const cio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){cio.disconnect();if(cur.i<0)startReq(0)}},{threshold:.6});cio.observe($('#chan'))}
 $('#req').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
 careT.forEach(clearTimeout);careT=[];stamp.className='stamp';
 [...$('#req').children].forEach(x=>x.setAttribute('aria-pressed',x===b&&i>=0));
@@ -987,18 +1013,17 @@ b0.onclick=()=>{b0.setAttribute('aria-pressed','true');b1.setAttribute('aria-pre
 draw(1);
 
 /* ---- comparison with time ---- */
-const AG=[{e:'1.500 bis 2.500 €',mid:2000},{e:'3.000 bis 8.000 €',mid:5500},{e:'3.000 bis 8.000 €',mid:5500}];
+const AG=[{e:'1.500 bis 2.500 €',mid:2000,w:40,h:20,wx:42,wxh:100,wxt:'Wix Core plus 2 Postfächer',bh:3},{e:'3.000 bis 8.000 €',mid:5000,w:85,h:30,wx:80,wxh:150,wxt:'Wix Business, 5 Postfächer, Buchungs-App',bh:4},{e:'6.000 bis 12.000 €',mid:8500,w:120,h:45,wx:130,wxh:240,wxt:'Wix Business, 10 Postfächer, Buchung, Reservierung, Katalog',bh:6}];
 const CHG=['3 pro Monat inklusive','10 pro Monat inklusive','unbegrenzt inklusive'];
 const MAIL=['1 Domain, 3 Mailadressen','1 Domain, 10 Mailadressen','1 Domain, 25 Mailadressen'];
-const AGH=30,WXH=150,BSH=4;
 const rnd=n=>'rund '+eur(Math.round(n/100)*100);
 let cmpI=1;
 function drawCmp(i){
 cmpI=i;const p=P[i],ag=AG[i],rate=Math.min(500,Math.max(0,+$('#rate').value||0));
-const agM=ag.mid+36*85,wxM=36*42,bsM=p.e+36*p.m,agZ=AGH*rate,wxZ=WXH*rate,bsZ=BSH*rate;
+const AGH=ag.h,WXH=ag.wxh,BSH=ag.bh,agM=ag.mid+36*ag.w,wxM=36*ag.wx,bsM=p.e+36*p.m,agZ=AGH*rate,wxZ=WXH*rate,bsZ=BSH*rate;
 const rows=[
 ['Erstellung einmalig',ag.e,'0 €',eur(p.e)],
-['Monatlich','20 bis 150 € Wartung','24 bis 32 € plus Mail',eur(p.m)+', alles drin'],
+['Monatlich',`ca. ${eur(ag.w)} Wartung`,`ca. ${eur(ag.wx)}<small>${ag.wxt}</small>`,eur(p.m)+', alles drin'],
 ['Texte','meist extra','Sie selbst','wir schreiben sie'],
 ['Domain und Mailadressen','extra','Mail extra',MAIL[i]],
 ['Änderungen','60 bis 250 € je Stunde','Sie selbst, abends',CHG[i]],
@@ -1012,14 +1037,15 @@ const Y=n=>n/3,rndU=n=>'unter '+eur(Math.ceil((n+1)/100)*100),hrs=h=>h<1.5?'gut 
 $('#sum').innerHTML=[['Agentur',agM,AGH,agZ,'Texte, Mail und Änderungen kosten extra.',0],['Baukasten selbst',wxM,WXH,wxZ,'Gebaut und gepflegt an Ihren Abenden.',0],['Bakershill '+p.n,bsM,BSH,bsZ,'Texte, Mail, Google-Profil und Änderungen inklusive.',1]].map(s=>{const m=Y(s[1]),h=Y(s[2]),z=Y(s[3]),tot=m+z;return `<div class="smt${s[5]?' bs':''}"><small>${s[0]}.</small><div class="n">${s[5]?rndU(tot):rnd(tot)}</div><div class="y">im Jahr, mit Ihrer Zeit gerechnet.</div><div class="d">${s[5]?eur(m):rnd(m)} in Geld, dazu <b>${hrs(h)}</b> Ihrer Zeit (${s[5]?eur(z):rnd(z)}). ${s[4]}</div><div class="hrs"><i><b style="width:${Math.max(3,s[2]/WXH*100)}%"></b></i><span>${hrs(h)} im Jahr</span></div></div>`}).join('');
 const svW=wxM+wxZ-bsM-bsZ,svA=agM+agZ-bsM-bsZ;
 $('#win2').innerHTML=`Gegenüber dem Baukasten sparen Sie im Jahr rund <b>${eur(Math.round(svW/300)*100)}</b> und <b>${Math.round((WXH-BSH)/3)} Stunden</b> Ihrer Zeit. Gegenüber einer Agentur rund <b>${eur(Math.round(svA/300)*100)}</b>, und Texte, Mail, Google-Profil und Änderungen sind schon drin.${i===0?' Umsteiger von Wix und Co. zahlen mit der <b>Umsteiger-Aktion</b> im Schnitt '+eur((12*49+24*29)/3)+' im Jahr.':''}`;
-[...$('#pch').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+[...$('#pch').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+$('#cmpnote').innerHTML=`Rechenbeispiel über 3 Jahre für das Paket ${p.n}, mittlere Werte, alle Preise netto. <b>Agentur:</b> Erstellung ${ag.e} (Richtwerte laut Dr. Web und Herold, Stand 2026: kleine Unternehmensseite 2.000 bis 10.000 €, Beispiel Friseursalon mit 5 Seiten rund 1.900 €, Premium-Seite ab 3.200 €), Wartung ${eur(ag.w)} im Monat, rund ${AGH} Stunden Ihrer Zeit für Briefing, Texte liefern und Abstimmungen. <b>Baukasten:</b> ${ag.wxt}, zusammen rund ${eur(ag.wx)} im Monat (Wix laut experte.de 24 bis 32 € für Core, 36 € für Business, Postfächer rund 7 € je Stück), rund ${WXH} Stunden fürs Bauen, Texten, Bilder, Updates und Fehlersuche. Je mehr die Seite können soll, desto mehr Abende kostet sie. <b>Bakershill:</b> Listenpreise, rund ${BSH} Stunden für Erstgespräch und Freigaben. Zeitangaben sind Erfahrungswerte. Selbstständige rechnen ihre Stunde meist mit 60 bis 100 €.`}
 $('#pch').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${p.n}</button>`).join('');
 $('#pch').addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawCmp(+b.dataset.i)});
 $('#rate').addEventListener('input',()=>drawCmp(cmpI));
 drawCmp(1);
 
 /* ---- ki ---- */
-const KI={code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/><path class="cur" d="m13.5 5-3 14"/>',agent:'<path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-1-2.2z"/><circle class="dt" cx="8.5" cy="10" r="1.2"/><circle class="dt" cx="12" cy="10" r="1.2"/><circle class="dt" cx="15.5" cy="10" r="1.2"/>',video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path class="ply" d="m10 9 5 3-5 3z"/>',social:'<path d="M4 20h16"/><rect class="kb" x="6" y="10" width="3" height="10" rx="1"/><rect class="kb" x="11" y="5" width="3" height="15" rx="1"/><rect class="kb" x="16" y="12" width="3" height="8" rx="1"/>',auto:'<g class="gear"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g>',design:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="m14 7 3 3"/><path class="ln" d="M3 23c3-2 6-2 9 0s5 1 8-1"/>'};
+const KI={code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/><path class="cur" d="m13.5 5-3 14"/>',agent:'<path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-1-2.2z"/><circle class="dt" cx="8.5" cy="10" r="1.2"/><circle class="dt" cx="12" cy="10" r="1.2"/><circle class="dt" cx="15.5" cy="10" r="1.2"/>',video:'<rect x="3" y="4" width="18" height="13" rx="3"/><path class="ply" d="m10 8 5 2.5-5 2.5z"/><path class="pg" d="M6 21h12"/><path d="M6 21h12" opacity=".3"/>',social:'<path d="M4 20h16"/><rect class="kb" x="6" y="10" width="3" height="10" rx="1"/><rect class="kb" x="11" y="5" width="3" height="15" rx="1"/><rect class="kb" x="16" y="12" width="3" height="8" rx="1"/>',auto:'<g class="gear"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g>',design:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="m14 7 3 3"/><path class="ln" d="M3 23c3-2 6-2 9 0s5 1 8-1"/>'};
 const K=[
 ['code','Individuelle Software.','Mitgliederbereich, Reservierung, Kundenportal. Gebaut für Ihren Ablauf, nicht fürs Abo.','idc.immo: Plattform mit Mitgliederbereich, zweisprachig.'],
 ['agent','Service-Agents.','Ein KI-Assistent beantwortet Anfragen und nimmt Termine auf. Telefon und WhatsApp, auch nachts.','Produktfoto per WhatsApp schicken, der Assistent legt es im Shop an.'],
@@ -1028,6 +1054,7 @@ const K=[
 ['auto','Automatisierung.','Anfrage rein, Angebot raus, Erinnerung, Rechnung. Ohne dass Sie am Computer sitzen.','Agent gleicht Suchprofile ab und verschickt passende Angebote.'],
 ['design','Texte, Bilder, Drucksorten.','Logos, Folder, Inserate, Produktfotos, Texte. Alles im Stil Ihrer Website.','Logo-Paket 450 €, Logo-Auffrischung 190 €.']];
 $('#kg').innerHTML=K.map((k,i)=>`<div class="k rv" style="transition-delay:${i*90}ms"><div class="kic">${SV(KI[k[0]])}</div><h3>${k[1]}</h3><p>${k[2]}</p><div class="ex"><b>z. B.</b><span>${k[3]}</span></div></div>`).join('');
+(()=>{const ics=[...$('#kg').querySelectorAll('.kic')];let li=-1,run=false;const step=()=>{ics.forEach(x=>x.classList.remove('live'));li=(li+1)%ics.length;ics[li].classList.add('live')};const kio=new IntersectionObserver(es=>{const v=es.some(e=>e.isIntersecting);if(v&&!run){run=true;step();kio.t=setInterval(step,RM?4000:2200)}else if(!v&&run){run=false;clearInterval(kio.t)}},{threshold:.2});kio.observe($('#kg'));$('#kg').addEventListener('mouseover',e=>{const c=e.target.closest('.k');if(!c)return;ics.forEach(x=>x.classList.remove('live'));c.querySelector('.kic').classList.add('live');li=ics.indexOf(c.querySelector('.kic'))})})();
 
 /* ---- modules, faq ---- */
 const M=[['Sonderfunktion (Rechner, Terminbuchung)','290 €'],['Produktkatalog mit Reservierung','390 € + 10 €/Monat'],['Newsletter einrichten','190 €'],['Logo-Auffrischung','190 €'],['Logo-Paket','450 €'],['Erklärvideo','490 €'],['5 Kurzvideos für Social Media','290 €'],['Video-Kombi','690 €'],['Onlineshop, Drucksorten, Social Media','auf Anfrage']];
