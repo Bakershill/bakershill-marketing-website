@@ -415,7 +415,9 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .smt.bs small{color:#BFD9D3}
 .smt .n{font-size:clamp(30px,3.2vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.05;color:var(--pet)}
 .smt.bs .n{color:#fff}
-.smt .d{font-size:14.5px;color:var(--mute);line-height:1.45}
+.smt .y{font-size:13.5px;color:var(--mute);margin-top:-2px}
+.smt.bs .y{color:#BFD9D3}
+.smt .d{font-size:14.5px;color:var(--mute);line-height:1.45;margin-top:6px}
 .smt.bs .d{color:#D9E7E3}
 .smt .d b{color:var(--pet);font-weight:600}.smt.bs .d b{color:#fff}
 .smt .hrs{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:6px;font-size:13.5px;color:var(--pet);font-weight:600}
@@ -657,14 +659,15 @@ footer a{color:var(--mute)}
 
 <section class="band calc" id="rechner"><div class="in">
 <h2 class="rv tc">Was Sie <em class="s">wirklich zahlen.</em></h2>
-<p class="lead c rv" style="margin-top:14px">In Euro und in Ihrer Zeit, gerechnet über drei Jahre. Wählen Sie Ihr Paket und sagen Sie uns, was eine Stunde Ihrer Zeit wert ist.</p>
+<p class="lead c rv" style="margin-top:14px">Pro Jahr, in Euro und in Ihrer Zeit. Wählen Sie Ihr Paket und sagen Sie uns, was eine Stunde Ihrer Zeit wert ist.</p>
 <div class="cctl rv">
 <div class="pch" id="pch" role="group" aria-label="Paket wählen"></div>
 <label class="rate" for="rate"><b>Ihre Stunde:</b><span><input id="rate" type="number" value="60" min="0" max="500" step="10" inputmode="numeric"> €</span></label>
 </div>
 <div class="sum rv" id="sum"></div>
 <div class="win2 rv" id="win2"></div>
-<details class="dtl rv"><summary>Die Rechnung im Detail anzeigen.</summary>
+<p class="mini c rv" style="text-align:center;margin:14px auto 0;max-width:62ch">Schnitt über drei Jahre, alle Preise netto. Im ersten Jahr zahlen Sie wegen des Einmalbetrags mehr, danach weniger.</p>
+<details class="dtl rv"><summary>Die Rechnung im Detail über drei Jahre anzeigen.</summary>
 <div class="tbl"><div class="scroll"><table class="ct2" id="cmp"></table></div>
 <p class="mini" style="margin:14px 0 0">Rechenbeispiel über 3 Jahre mit mittleren Werten. Agentur: Erstellung laut Dr. Web und Herold (Stand 2026), Wartung 85 € im Monat, rund 30 Stunden Ihrer Zeit für Briefing, Texte liefern und Abstimmungen. Baukasten: Wix Core laut experte.de plus zwei Postfächer, rund 60 Stunden fürs Bauen plus etwa 2,5 Stunden im Monat für Pflege, Updates und Fehlersuche. Bakershill: Listenpreise, rund 4 Stunden für Erstgespräch und Freigaben. Zeitangaben sind Erfahrungswerte. Selbstständige rechnen ihre Stunde meist mit 60 bis 100 €. Alle Preise netto.</p></div>
 </details>
@@ -946,7 +949,7 @@ const P=[
 {n:'Start',f:'Ich brauche einfach eine gute Seite, die online ist.',e:490,m:29,o:72,k:['Eine Seite, ein Entwurf','3 Änderungen im Monat','1 Domain, 3 Mailadressen'],l:['Für Google optimiert','Kontaktformular, Anruf- und WhatsApp-Knopf','Google-Profil einrichten']},
 {n:'Business',f:'Kleinbetrieb mit mehreren Leistungen, will manches auch selbst pflegen.',e:990,m:49,o:135,hi:1,k:['Bis 6 Unterseiten, 3 Entwürfe zur Wahl','10 Änderungen im Monat','Selbst pflegen inklusive'],l:['Für Google optimiert, jede Unterseite','Anfrageformular in Schritten','Google-Profil mit Bewertungen','1 Domain, 10 Mailadressen','Kurzbericht je Quartal']},
 {n:'Komplett',f:'Wir kümmern uns um alles, laufend.',e:1490,m:79,o:209,k:['Bis 10 Unterseiten, 3 Entwürfe zur Wahl','Änderungen unbegrenzt (fair use)','1 Sonderfunktion, z. B. Terminbuchung'],l:['Für Google optimiert, jede Unterseite','Logo-Auffrischung','Google-Profil laufend gepflegt','1 Domain, 25 Mailadressen','Monatlicher Kurzbericht']}];
-const eur=n=>Math.round(n).toLocaleString('de-AT')+' €';
+const eur=n=>Math.round(n).toLocaleString('de-DE')+' €';
 const pk=$('#pk');
 function draw(w){pk.innerHTML=P.map((p,i)=>`<div class="p t${i}${p.hi?' hi':''}">${p.hi?'<span class="badge">Meistgewählt.</span>':''}<div class="top"><h3>${p.n}.</h3><div class="for">${p.f}</div>
 <div class="pr"><span class="big">${eur(w?p.m:p.o)}</span><span>im Monat.</span></div>
@@ -979,9 +982,10 @@ $('#cmp').innerHTML=`<thead><tr><th></th><th>Agentur</th><th>Baukasten selbst</t
 <tr class="t"><td>Geld in 3 Jahren</td><td>${rnd(agM)}</td><td>${rnd(wxM)}</td><td>${eur(bsM)}</td></tr>
 <tr class="t"><td>Ihre Zeit, mit ${eur(rate)} je Stunde</td><td>${rnd(agZ)}</td><td>${rnd(wxZ)}</td><td>${eur(bsZ)}</td></tr>
 <tr class="tot"><td>Zusammen</td><td><b>${rnd(agM+agZ)}</b><small>plus Zusatzleistungen</small></td><td><b>${rnd(wxM+wxZ)}</b><small>plus Ihre Abende</small></td><td><b>${eur(bsM+bsZ)}</b><small>alles inklusive</small></td></tr></tbody>`;
-$('#sum').innerHTML=[['Agentur',agM+agZ,agM,AGH,agZ,'Texte, Mail und Änderungen kosten extra.',0],['Baukasten selbst',wxM+wxZ,wxM,WXH,wxZ,'Gebaut und gepflegt an Ihren Abenden.',0],['Bakershill '+p.n,bsM+bsZ,bsM,BSH,bsZ,'Texte, Mail, Google-Profil und Änderungen inklusive.',1]].map(s=>{const f=s[6]?eur:rnd;return `<div class="smt${s[6]?' bs':''}"><small>${s[0]}.</small><div class="n">${f(s[1])}</div><div class="d">${f(s[2])} in Geld, dazu <b>${s[3]} Stunden</b> Ihrer Zeit (${f(s[4])}). ${s[5]}</div><div class="hrs"><i><b style="width:${Math.max(3,s[3]/WXH*100)}%"></b></i><span>${s[3]} Std.</span></div></div>`}).join('');
+const Y=n=>n/3,rndU=n=>'unter '+eur(Math.ceil((n+1)/100)*100),hrs=h=>h<1.5?'gut 1 Stunde':Math.round(h)+' Stunden';
+$('#sum').innerHTML=[['Agentur',agM,AGH,agZ,'Texte, Mail und Änderungen kosten extra.',0],['Baukasten selbst',wxM,WXH,wxZ,'Gebaut und gepflegt an Ihren Abenden.',0],['Bakershill '+p.n,bsM,BSH,bsZ,'Texte, Mail, Google-Profil und Änderungen inklusive.',1]].map(s=>{const m=Y(s[1]),h=Y(s[2]),z=Y(s[3]),tot=m+z;return `<div class="smt${s[5]?' bs':''}"><small>${s[0]}.</small><div class="n">${s[5]?rndU(tot):rnd(tot)}</div><div class="y">im Jahr, mit Ihrer Zeit gerechnet.</div><div class="d">${s[5]?eur(m):rnd(m)} in Geld, dazu <b>${hrs(h)}</b> Ihrer Zeit (${s[5]?eur(z):rnd(z)}). ${s[4]}</div><div class="hrs"><i><b style="width:${Math.max(3,s[2]/WXH*100)}%"></b></i><span>${hrs(h)} im Jahr</span></div></div>`}).join('');
 const svW=wxM+wxZ-bsM-bsZ,svA=agM+agZ-bsM-bsZ;
-$('#win2').innerHTML=`Gegenüber dem Baukasten sparen Sie in 3 Jahren rund <b>${eur(Math.round(svW/100)*100)}</b> und <b>${WXH-BSH} Stunden</b> Ihrer Zeit. Gegenüber einer Agentur rund <b>${eur(Math.round(svA/100)*100)}</b>, und Texte, Mail, Google-Profil und Änderungen sind schon drin.${i===0?' Umsteiger von Wix und Co. zahlen mit der <b>Umsteiger-Aktion</b> in 3 Jahren '+eur(12*49+24*29)+'.':''}`;
+$('#win2').innerHTML=`Gegenüber dem Baukasten sparen Sie im Jahr rund <b>${eur(Math.round(svW/300)*100)}</b> und <b>${Math.round((WXH-BSH)/3)} Stunden</b> Ihrer Zeit. Gegenüber einer Agentur rund <b>${eur(Math.round(svA/300)*100)}</b>, und Texte, Mail, Google-Profil und Änderungen sind schon drin.${i===0?' Umsteiger von Wix und Co. zahlen mit der <b>Umsteiger-Aktion</b> im Schnitt '+eur((12*49+24*29)/3)+' im Jahr.':''}`;
 [...$('#pch').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
 $('#pch').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${p.n}</button>`).join('');
 $('#pch').addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawCmp(+b.dataset.i)});
