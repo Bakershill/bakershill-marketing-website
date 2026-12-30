@@ -41,6 +41,9 @@ $telefon   = $feld('telefon', 60);
 $webseite  = $feld('webseite', 200);
 $interesse = $feld('interesse', 80);
 $nachricht = mb_substr(trim((string)($_POST['nachricht'] ?? '')), 0, 4000);
+$seite     = $feld('seite', 40);      // von welcher Unterseite die Anfrage kommt
+$termin    = $feld('termin', 120);    // Wunschtermin (Kontaktseite), freiwillig
+$gutschein = $feld('gutschein', 40);  // Gutschein-Code, freiwillig
 
 /* Altes Formular (ein Feld "Telefon oder E-Mail"), falls eine Seite noch im Browser-Cache liegt */
 $kontakt = $feld('kontakt', 200);
@@ -55,9 +58,11 @@ if ($telefon !== '' && strlen(preg_replace('/\D/', '', $telefon)) < 6) antwort(f
 if (empty($_POST['dsgvo'])) antwort(false, 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.');
 
 $body = "Neue Anfrage über marketing.bakershill.group\n\n"
-      . "Name: $name\nBetrieb: $betrieb\nE-Mail: $email\nTelefon: $telefon\nBestehende Website: $webseite\nInteresse: $interesse\n\n"
+      . "Name: $name\nBetrieb: $betrieb\nE-Mail: $email\nTelefon: $telefon\nBestehende Website: $webseite\nInteresse: $interesse\n"
+      . ($termin !== '' ? "Wunschtermin: $termin\n" : '') . ($gutschein !== '' ? "Gutschein: $gutschein\n" : '') . ($seite !== '' ? "Seite: $seite\n" : '') . "\n"
       . "Nachricht:\n$nachricht\n\nZeit: " . date('d.m.Y H:i') . "\n";
-$subject = '=?UTF-8?B?' . base64_encode($betreff . ': ' . $name) . '?=';
+$betreff .= ($seite !== '' ? ' (' . $seite . ')' : '') . ': ' . $name;
+$subject = '=?UTF-8?B?' . base64_encode($betreff) . '?=';
 $replyTo = $email !== '' ? "Reply-To: $email\r\n" : '';
 
 $ok = false; $fehler = ''; $protokoll = [];
@@ -67,7 +72,7 @@ $cfgDatei = __DIR__ . '/mail-config.php';
 $cfg = is_file($cfgDatei) ? (include $cfgDatei) : null;
 if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) {
     require_once __DIR__ . '/smtp.php';
-    [$ok, $info] = smtp_senden($cfg, $empfaenger, $betreff . ': ' . $name, $body, $email);
+    [$ok, $info] = smtp_senden($cfg, $empfaenger, $betreff, $body, $email);
     $protokoll[] = 'SMTP: ' . ($ok ? 'ok' : $info);
     @file_put_contents($log, date('c') . ' SMTP (' . $cfg['user'] . '): ' . ($ok ? 'ok' : 'FEHLER ' . $info) . "\n", FILE_APPEND | LOCK_EX);
 }
