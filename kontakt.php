@@ -66,7 +66,7 @@ $varianten = [
     [$absender2, "-f$absender2"],
     [$absender,  null],
 ];
-$ok = false; $fehler = '';
+$ok = false; $fehler = ''; $protokoll = [];
 foreach ($varianten as $i => [$from, $param]) {
     $headers = "From: Bakershill Marketing Website <$from>\r\n" . $replyTo
              . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
@@ -74,6 +74,7 @@ foreach ($varianten as $i => [$from, $param]) {
     $ok = $param === null ? @mail($empfaenger, $subject, $body, $headers)
                           : @mail($empfaenger, $subject, $body, $headers, $param);
     $fehler = $ok ? '' : (string)(error_get_last()['message'] ?? 'mail() lieferte false');
+    $protokoll[] = 'V' . ($i + 1) . ': ' . ($ok ? 'ok' : $fehler);
     @file_put_contents($log, date('c') . ' Variante ' . ($i + 1) . ' (' . $from . ($param === null ? '' : ', -f') . '): '
         . ($ok ? 'ok' : 'FEHLER ' . $fehler) . "\n", FILE_APPEND | LOCK_EX);
     if ($ok) break;
@@ -81,4 +82,4 @@ foreach ($varianten as $i => [$from, $param]) {
 
 if ($ok) antwort(true, 'Danke, wir melden uns rasch.');
 antwort(false, 'Senden fehlgeschlagen. Bitte schreiben Sie an cb@bakershill.group oder nutzen Sie den Knopf darunter.',
-        ['fallback' => true, 'detail' => mb_substr($fehler, 0, 200)]);
+        ['fallback' => true, 'detail' => mb_substr(implode(' | ', $protokoll), 0, 600)]);
