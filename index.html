@@ -534,6 +534,19 @@ footer a{color:var(--mute)}
 .chk a{color:var(--pet2)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #sent.err{background:#FBE9E4;color:#7a2e14}
+
+/* Kundenfotos (Envato, Stimmungsbilder) */
+.pho{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.pht{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
+.pht img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.pht:hover img{transform:scale(1.04)}
+.pht figcaption{position:absolute;left:0;right:0;bottom:0;padding:52px 18px 16px;background:linear-gradient(180deg,rgba(12,43,45,0),rgba(12,43,45,.8));color:#fff}
+.pht figcaption b{display:block;font-size:17px;margin-bottom:2px}
+.pht figcaption span{font-size:13.5px;opacity:.88;line-height:1.35;display:block}
+.pho .pht:nth-child(2){transition-delay:.1s}.pho .pht:nth-child(3){transition-delay:.2s}.pho .pht:nth-child(4){transition-delay:.3s}
+@media(max-width:860px){.pho{grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.pht{border-radius:14px}.pht figcaption{padding:40px 12px 12px}.pht figcaption b{font-size:15px}.pht figcaption span{font-size:12.5px}}
+.swo-ph{margin:26px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:3/2;max-width:520px;background:rgba(255,255,255,.06)}
+.swo-ph img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -577,6 +590,17 @@ footer a{color:var(--mute)}
 <div class="jc rv"><div class="jm" id="j1"></div><div class="jt"><small>Schritt 1.</small><h3>Gefunden werden.</h3><p>Texte mit den Suchbegriffen Ihrer Kunden, schnelle Ladezeit, gepflegtes Google-Profil. Bei uns Grundausstattung, kein Extra.</p></div></div>
 <div class="jc rv"><div class="jm" id="j2"></div><div class="jt"><small>Schritt 2.</small><h3>In fünf Sekunden überzeugen.</h3><p>Ein Satz, der sagt, was Sie tun und für wen. Ein Foto, das Vertrauen schafft. Bewertungen, die man sieht, ohne zu suchen.</p></div></div>
 <div class="jc rv"><div class="jm" id="j3"></div><div class="jt"><small>Schritt 3.</small><h3>Mit einem Tipp erreichbar.</h3><p>Anrufen, WhatsApp oder Anfrage: ein Tipp, kein Suchen. Die Nachricht landet bei Ihnen am Handy, nicht im Spam.</p></div></div>
+</div>
+</div></section>
+
+<section class="band" id="betriebe" style="background:var(--sand)"><div class="in">
+<h2 class="rv">Für Betriebe <em class="s">wie Ihren.</em></h2>
+<p class="lead rv" style="margin-top:14px">Friseure, Handwerker, Gastronomen, Werkstätten: Menschen, die ihren Beruf können und keine Abende mit einer Website verbringen wollen. Genau für sie machen wir das.</p>
+<div class="pho">
+<figure class="pht rv"><img src="img/k-friseur.jpg" width="1200" height="1500" alt="Friseurin im Salon." loading="lazy"><figcaption><b>Friseursalon.</b><span>Termine online buchen, ohne Telefon zwischen zwei Kunden.</span></figcaption></figure>
+<figure class="pht rv"><img src="img/k-handwerk.jpg" width="1200" height="1500" alt="Handwerker in seiner Werkstatt." loading="lazy"><figcaption><b>Handwerksbetrieb.</b><span>Anfragen mit Foto und Maßen, statt Rückrufen und Zetteln.</span></figcaption></figure>
+<figure class="pht rv"><img src="img/k-cafe.jpg" width="1200" height="1500" alt="Barista an der Theke." loading="lazy"><figcaption><b>Café.</b><span>Öffnungszeiten und Karte immer aktuell, auch bei Google.</span></figcaption></figure>
+<figure class="pht rv"><img src="img/k-werkstatt.jpg" width="1200" height="1500" alt="Mechaniker in der Werkstatt." loading="lazy"><figcaption><b>Werkstatt.</b><span>Mit einem Tipp erreichbar, auch am Samstag.</span></figcaption></figure>
 </div>
 </div></section>
 
@@ -680,6 +704,8 @@ footer a{color:var(--mute)}
 <p class="lead rv" style="margin-top:14px">Sie haben eine Seite bei Wix, Jimdo oder einem anderen Baukasten und verbringen Abende damit? Wir übernehmen Ihre Inhalte, machen die Seite besser und kümmern uns ab sofort um alles.</p>
 <a class="btn pe rv" href="#kontakt">Umsteigen und abgeben</a>
 <p class="mini rv" style="margin:18px 0 0">Gilt für das Paket Start. Befristete Aktion, Preise netto.</p>
+
+<figure class="swo-ph rv"><img src="img/k-inhaber.jpg" width="1200" height="800" alt="Unternehmer mit Handy, entspannt." loading="lazy"></figure>
 </div>
 <div class="offer rv">
 <div class="of-big">0 €<small>Startkosten.</small></div>
