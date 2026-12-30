@@ -552,9 +552,9 @@ footer a{color:var(--mute)}
 .swo-ph img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* weitere Fotos */
-.pban{position:relative;height:clamp(320px,37vw,900px);overflow:hidden;background:var(--pet)}
-.pban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.pban .in{position:relative;height:100%;display:flex;align-items:flex-end;padding:0 max(5vw,16px) clamp(24px,4vw,48px)}
+.pban{position:relative;height:clamp(320px,37vw,1150px);overflow:hidden;background:var(--pet)}
+.pban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.pban .in{position:relative;height:100%;display:flex;align-items:flex-start;padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
 .pban-card{background:rgba(252,251,248,.94);backdrop-filter:blur(6px);border-radius:18px;padding:18px 22px;max-width:540px;box-shadow:0 20px 50px -30px rgba(0,0,0,.5)}
 .pban-card b{display:block;font-size:clamp(19px,2vw,24px);line-height:1.2;color:var(--pet);margin-bottom:4px}
 .pban-card span{color:var(--mute);font-size:15px}
@@ -564,7 +564,7 @@ footer a{color:var(--mute)}
 .qph img,.gph img{width:100%;height:100%;object-fit:cover;display:block}
 .qph{aspect-ratio:4/3}
 .gph{aspect-ratio:3/2;margin-top:22px}
-@media(max-width:860px){.qside{position:static}.pban{height:clamp(260px,78vw,420px)}.pban-card{padding:14px 16px}.pban-card span{font-size:14px}}
+@media(max-width:860px){.qside{position:static}.pban{height:clamp(260px,78vw,420px)}.pban .in{align-items:flex-end;padding:0 max(5vw,16px) 24px}.pban-card{padding:14px 16px}.pban-card span{font-size:14px}}
 </style>
 </head>
 <body>
@@ -660,7 +660,7 @@ footer a{color:var(--mute)}
 </div></section>
 
 <section class="pban" aria-label="Stimmungsbild">
-<picture><source media="(max-width:860px)" srcset="img/k-banner-m.jpg"><img src="img/k-banner.jpg" width="2400" height="889" alt="Inhaber eines kleinen Geschäfts am Laptop, zufrieden." loading="lazy"></picture>
+<picture><source media="(max-width:860px)" srcset="img/k-banner-m.jpg"><img src="img/k-banner.jpg" width="2400" height="889" alt="Zwei Inhaber eines kleinen Geschäfts schauen gemeinsam auf den Laptop." loading="lazy"></picture>
 <div class="in"><div class="pban-card rv"><b>Mehr Anfragen. Weniger Abende am Computer.</b><span>Daran messen wir jede Seite, die wir bauen.</span></div></div>
 </section>
 
