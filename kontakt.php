@@ -1,23 +1,26 @@
 <?php
 declare(strict_types=1);
 /* Kontaktformular marketing.bakershill.group
-   Einstellungen: Empfänger und Absender anpassen. Der Absender muss eine Adresse
-   der bei IONOS gehosteten Domain sein, sonst landet die Mail im Spam oder wird abgelehnt. */
+   Einstellungen: Empfänger und Absender anpassen. Der Absender muss zu einer Domain
+   des IONOS-Vertrags gehören, sonst lehnt der IONOS-Mailserver die Mail ab
+   ("Sender address is not allowed"). Es werden darum mehrere Absender-Varianten probiert. */
 $empfaenger = 'cb@bakershill.group';
-$absender   = 'website@marketing.bakershill.group';
+$absender   = 'website@marketing.bakershill.group'; // Subdomain im Vertrag
+$absender2  = 'cb@bakershill.group';                // Hauptdomain im Vertrag, Ersatz
 $betreff    = 'Anfrage über marketing.bakershill.group';
 $danke      = 'danke.html';
+$log        = __DIR__ . '/kontakt.log'; // nur Zeit, Variante und Fehlertext, keine Personendaten; per .htaccess gesperrt
 
 header('X-Robots-Tag: noindex, nofollow');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); exit('Method not allowed'); }
 $json = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 
-function antwort(bool $ok, string $msg): never {
+function antwort(bool $ok, string $msg, array $extra = []): never {
     global $json, $danke;
     if ($json) {
         header('Content-Type: application/json; charset=utf-8');
         http_response_code($ok ? 200 : 400);
-        echo json_encode(['ok' => $ok, 'message' => $msg], JSON_UNESCAPED_UNICODE);
+        echo json_encode(['ok' => $ok, 'message' => $msg] + $extra, JSON_UNESCAPED_UNICODE);
         exit;
     }
     if ($ok) { header('Location: ' . $danke, true, 303); exit; }
@@ -28,26 +31,54 @@ function antwort(bool $ok, string $msg): never {
 $feld = fn(string $k, int $max): string => mb_substr(trim(str_replace(["\r", "\n"], ' ', (string)($_POST[$k] ?? ''))), 0, $max);
 
 /* Spam-Schutz: verstecktes Feld (Honeypot) und Zeitfalle */
-if (($_POST['website'] ?? '') !== '') antwort(true, 'Danke, wir melden uns rasch.');
+if (($_POST['fax'] ?? '') !== '') antwort(true, 'Danke, wir melden uns rasch.');
 if (isset($_POST['ts']) && ctype_digit((string)$_POST['ts']) && time() - (int)$_POST['ts'] < 3) antwort(false, 'Bitte noch einmal absenden.');
 
 $name      = $feld('name', 120);
 $betrieb   = $feld('betrieb', 120);
-$kontakt   = $feld('kontakt', 200);
+$email     = $feld('email', 200);
+$telefon   = $feld('telefon', 60);
+$webseite  = $feld('webseite', 200);
 $interesse = $feld('interesse', 80);
 $nachricht = mb_substr(trim((string)($_POST['nachricht'] ?? '')), 0, 4000);
 
-if ($name === '' || $kontakt === '') antwort(false, 'Bitte Name und Telefon oder E-Mail angeben.');
+/* Altes Formular (ein Feld "Telefon oder E-Mail"), falls eine Seite noch im Browser-Cache liegt */
+$kontakt = $feld('kontakt', 200);
+if ($email === '' && $kontakt !== '') {
+    if (filter_var($kontakt, FILTER_VALIDATE_EMAIL)) $email = $kontakt; elseif ($telefon === '') $telefon = $kontakt;
+}
+
+if ($name === '') antwort(false, 'Bitte geben Sie Ihren Namen an.');
+if ($email === '' && $telefon === '') antwort(false, 'Bitte geben Sie Ihre E-Mail-Adresse an.');
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) antwort(false, 'Bitte geben Sie eine gültige E-Mail-Adresse an.');
+if ($telefon !== '' && strlen(preg_replace('/\D/', '', $telefon)) < 6) antwort(false, 'Bitte prüfen Sie die Telefonnummer.');
 if (empty($_POST['dsgvo'])) antwort(false, 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.');
 
-$replyTo = filter_var($kontakt, FILTER_VALIDATE_EMAIL) ? $kontakt : '';
 $body = "Neue Anfrage über marketing.bakershill.group\n\n"
-      . "Name: $name\nBetrieb: $betrieb\nKontakt: $kontakt\nInteresse: $interesse\n\n"
+      . "Name: $name\nBetrieb: $betrieb\nE-Mail: $email\nTelefon: $telefon\nBestehende Website: $webseite\nInteresse: $interesse\n\n"
       . "Nachricht:\n$nachricht\n\nZeit: " . date('d.m.Y H:i') . "\n";
-$headers = "From: Bakershill Marketing Website <$absender>\r\n"
-         . ($replyTo !== '' ? "Reply-To: $replyTo\r\n" : '')
-         . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
 $subject = '=?UTF-8?B?' . base64_encode($betreff . ': ' . $name) . '?=';
+$replyTo = $email !== '' ? "Reply-To: $email\r\n" : '';
 
-$ok = mail($empfaenger, $subject, $body, $headers);
-antwort($ok, $ok ? 'Danke, wir melden uns rasch.' : 'Senden fehlgeschlagen. Bitte schreiben Sie an cb@bakershill.group.');
+/* Versand: erst Subdomain-Absender mit Envelope (-f), dann Hauptdomain, dann ohne -f */
+$varianten = [
+    [$absender,  "-f$absender"],
+    [$absender2, "-f$absender2"],
+    [$absender,  null],
+];
+$ok = false; $fehler = '';
+foreach ($varianten as $i => [$from, $param]) {
+    $headers = "From: Bakershill Marketing Website <$from>\r\n" . $replyTo
+             . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
+    error_clear_last();
+    $ok = $param === null ? @mail($empfaenger, $subject, $body, $headers)
+                          : @mail($empfaenger, $subject, $body, $headers, $param);
+    $fehler = $ok ? '' : (string)(error_get_last()['message'] ?? 'mail() lieferte false');
+    @file_put_contents($log, date('c') . ' Variante ' . ($i + 1) . ' (' . $from . ($param === null ? '' : ', -f') . '): '
+        . ($ok ? 'ok' : 'FEHLER ' . $fehler) . "\n", FILE_APPEND | LOCK_EX);
+    if ($ok) break;
+}
+
+if ($ok) antwort(true, 'Danke, wir melden uns rasch.');
+antwort(false, 'Senden fehlgeschlagen. Bitte schreiben Sie an cb@bakershill.group oder nutzen Sie den Knopf darunter.',
+        ['fallback' => true, 'detail' => mb_substr($fehler, 0, 200)]);

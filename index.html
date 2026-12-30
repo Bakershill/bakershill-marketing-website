@@ -535,7 +535,7 @@ footer a{color:var(--mute)}
 .chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px;color:var(--mute)}
 .chk input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--pet)}
 .chk a{color:var(--pet2)}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.frow label{align-content:end}@media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}}label small{font-size:12.5px;color:var(--mute);opacity:.8}label span{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}#fmail{justify-self:start}#fmail[hidden]{display:none}
 #sent.err{background:#FBE9E4;color:#7a2e14}
 
 /* Kundenfotos (Envato, Stimmungsbilder) */
@@ -781,14 +781,19 @@ footer a{color:var(--mute)}
 <form id="f" method="post" action="kontakt.php" novalidate>
 <label for="fn">Name<input id="fn" name="name" required autocomplete="name"></label>
 <label for="fb">Betrieb<input id="fb" name="betrieb" autocomplete="organization"></label>
-<label for="ft">Telefon oder E-Mail<input id="ft" name="kontakt" required autocomplete="email"></label>
+<div class="frow">
+<label for="fe">E-Mail<input id="fe" name="email" type="email" required autocomplete="email" inputmode="email"></label>
+<label for="ft"><span>Telefon <small>freiwillig, für einen kurzen Rückruf</small></span><input id="ft" name="telefon" type="tel" autocomplete="tel" inputmode="tel"></label>
+</div>
+<label for="fw"><span>Bestehende Website <small>freiwillig</small></span><input id="fw" name="webseite" autocomplete="url" inputmode="url" placeholder="www.ihr-betrieb.at"></label>
 <label for="fp">Interesse<select id="fp" name="interesse"><option>Noch unsicher, bitte beraten</option><option>Start</option><option>Business</option><option>Komplett</option><option>Umsteiger-Aktion</option><option>KI-Optimierungs-Check (Gutschein)</option></select></label>
 <label for="fm">Nachricht<textarea id="fm" name="nachricht"></textarea></label>
 <label class="chk"><input type="checkbox" name="dsgvo" value="1" required><span>Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
-<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="hp" aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off"></label>
 <input type="hidden" name="ts" value="">
 <button class="btn cu" type="submit">Erstgespräch anfragen</button>
 <div id="sent" role="status"></div>
+<a id="fmail" class="btn ol" hidden>Stattdessen mit dem E-Mail-Programm senden</a>
 </form>
 </div></section>
 
@@ -1070,14 +1075,18 @@ const FQ=[
 $('#faq').innerHTML=FQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 /* ---- misc ---- */
-const F=$('#f'),SENT=$('#sent'),DRAFT=!!document.querySelector('.draft');F.ts.value=Math.floor(Date.now()/1000);
-F.addEventListener('submit',async e=>{e.preventDefault();SENT.className='';
-if(!F.name.value.trim()||!F.kontakt.value.trim()){SENT.textContent='Bitte Name und Telefon oder E-Mail angeben.';SENT.className='err';SENT.style.display='block';return}
-if(!F.dsgvo.checked){SENT.textContent='Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.';SENT.className='err';SENT.style.display='block';return}
-if(DRAFT){SENT.textContent='Danke! Das ist ein Entwurf, hier wird nichts versendet. Auf der echten Seite melden wir uns rasch bei Ihnen.';SENT.style.display='block';return}
+const F=$('#f'),SENT=$('#sent'),FM=$('#fmail'),FE=F.elements,DRAFT=!!document.querySelector('.draft');FE.ts.value=Math.floor(Date.now()/1000);
+const show=(m,err)=>{SENT.textContent=m;SENT.className=err?'err':'';SENT.style.display='block'};
+const mailto=()=>{const v=k=>(FE[k].value||'').trim();const body=`Name: ${v('name')}\nBetrieb: ${v('betrieb')}\nE-Mail: ${v('email')}\nTelefon: ${v('telefon')}\nBestehende Website: ${v('webseite')}\nInteresse: ${v('interesse')}\n\nNachricht:\n${v('nachricht')}`;return 'mailto:cb@bakershill.group?subject='+encodeURIComponent('Anfrage über marketing.bakershill.group')+'&body='+encodeURIComponent(body)};
+F.addEventListener('submit',async e=>{e.preventDefault();FM.hidden=true;
+if(!FE.name.value.trim()){show('Bitte geben Sie Ihren Namen an.',1);FE.name.focus();return}
+const em=FE.email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){show('Bitte geben Sie eine gültige E-Mail-Adresse an.',1);FE.email.focus();return}
+const tel=FE.telefon.value.trim();if(tel&&tel.replace(/\D/g,'').length<6){show('Bitte prüfen Sie die Telefonnummer.',1);FE.telefon.focus();return}
+if(!FE.dsgvo.checked){show('Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.',1);return}
+if(DRAFT){show('Danke! Das ist ein Entwurf, hier wird nichts versendet. Auf der echten Seite melden wir uns rasch bei Ihnen.');return}
 const b=F.querySelector('button[type=submit]');b.disabled=true;
-try{const r=await fetch(F.action,{method:'POST',body:new FormData(F),headers:{Accept:'application/json'}});const j=await r.json();SENT.textContent=j.message;SENT.className=j.ok?'':'err';SENT.style.display='block';if(j.ok)F.reset()}
-catch{SENT.textContent='Senden fehlgeschlagen. Bitte schreiben Sie an cb@bakershill.group.';SENT.className='err';SENT.style.display='block'}
+try{const r=await fetch(F.action,{method:'POST',body:new FormData(F),headers:{Accept:'application/json'}});const j=await r.json();show(j.message,!j.ok);if(j.ok)F.reset();else if(j.fallback){FM.href=mailto();FM.hidden=false}}
+catch{show('Senden fehlgeschlagen. Bitte schreiben Sie an cb@bakershill.group oder nutzen Sie den Knopf darunter.',1);FM.href=mailto();FM.hidden=false}
 b.disabled=false});
 document.querySelectorAll('a[data-fp]').forEach(a=>a.addEventListener('click',()=>{$('#fp').value=a.dataset.fp}));
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
