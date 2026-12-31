@@ -338,6 +338,12 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .kic.live .ln{stroke-dasharray:30;stroke-dashoffset:30;animation:draw 2.2s ease-in-out infinite alternate;stroke:var(--cu)}
 .kic.live .ply{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
 .kcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px}
+.next{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:clamp(26px,3.2vw,40px)}.next.c{justify-content:center}
+.more{display:inline-flex;align-items:center;gap:7px;font:600 15px/1.2 "Instrument Sans",sans-serif;color:var(--pet2);text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:1px}.more:hover{border-bottom-color:var(--pet2)}
+.more::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);flex:none}
+.swo .more{color:#BFD9D3}.swo .more:hover{border-bottom-color:#BFD9D3}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:800;display:none;gap:10px;padding:8px 12px;background:rgba(252,251,248,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sbar .btn{flex:1;min-height:44px;font-size:15px;padding:0 12px}@media(max-width:760px){.sbar.on{display:flex}}
 @media(max-width:900px){.kg{grid-template-columns:minmax(0,1fr)}}
 
 /* voucher */
@@ -534,9 +540,9 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 footer a{color:var(--mute)}
 .chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px;color:var(--mute)}
 .chk input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--pet)}
-.chk a{color:var(--pet2)}
+.chk a{color:var(--pet2)}.chk span{display:block}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.frow label{align-content:end}@media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}}label small{font-size:12.5px;color:var(--mute);opacity:.8}label span{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}#fmail{justify-self:start}#fmail[hidden]{display:none}
-#sent.err{background:#FBE9E4;color:#7a2e14}
+#sent.err{background:#FBE9E4;color:#7a2e14}label.bad input,label.bad textarea,label.bad select{border-color:#B0532B;background:#FFF6F2}label.ok input,label.ok textarea{border-color:#2E7D5B;background:#FCFBF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E7D5B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") no-repeat right 14px center/18px;padding-right:40px}.fe{display:none;color:#8A3B1C;font-size:13px;line-height:1.35}label.bad .fe{display:block}.chk .fe{grid-column:1/-1}
 
 /* Kundenfotos (Envato, Stimmungsbilder) */
 .pho{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
@@ -609,6 +615,7 @@ footer a{color:var(--mute)}
 <div class="jc rv"><div class="jm" id="j2"></div><div class="jt"><small>Schritt 2.</small><h3>In fünf Sekunden überzeugen.</h3><p>Ein Satz, der sagt, was Sie tun und für wen. Ein Foto, das Vertrauen schafft. Bewertungen, die man sieht, ohne zu suchen.</p></div></div>
 <div class="jc rv"><div class="jm" id="j3"></div><div class="jt"><small>Schritt 3.</small><h3>Mit einem Tipp erreichbar.</h3><p>Anrufen, WhatsApp oder Anfrage: ein Tipp, kein Suchen. Die Nachricht landet bei Ihnen am Handy, nicht im Spam.</p></div></div>
 </div>
+<div class="next rv"><a class="btn pe" href="#kontakt" data-fp="Noch unsicher, bitte beraten">Das will ich für meinen Betrieb</a><a class="more" href="#betriebe">Weiter: Für Betriebe wie Ihren</a></div>
 </div></section>
 
 <section class="band" id="betriebe" style="background:var(--sand)"><div class="in">
@@ -620,6 +627,7 @@ footer a{color:var(--mute)}
 <figure class="pht rv"><img src="img/k-cafe.jpg" width="1200" height="1500" alt="Barista an der Theke." loading="lazy"><figcaption><b>Café.</b><span>Öffnungszeiten und Karte immer aktuell, auch bei Google.</span></figcaption></figure>
 <figure class="pht rv"><img src="img/k-werkstatt.jpg" width="1200" height="1500" alt="Mechaniker in der Werkstatt." loading="lazy"><figcaption><b>Werkstatt.</b><span>Mit einem Tipp erreichbar, auch am Samstag.</span></figcaption></figure>
 </div>
+<div class="next rv"><a class="btn ol" href="#kontakt">Meine Branche besprechen</a><a class="more" href="#betreuung">Weiter: Änderungen per Nachricht</a></div>
 </div></section>
 
 <section class="band care" id="betreuung"><div class="in">
@@ -630,6 +638,7 @@ footer a{color:var(--mute)}
 <div class="req" id="req" role="group" aria-label="Beispiel-Anliegen"></div>
 <div class="chat" id="chat" aria-live="polite"></div>
 <div class="soon rv"><b>Bald rund um die Uhr:</b> Ihr persönlicher Website-Assistent nimmt Anliegen per WhatsApp und Telefon entgegen, auch um 22 Uhr. Sie geben die Vorschau frei, fertig.</div>
+<div class="next rv"><a class="btn pe" href="#kontakt" data-fp="Business">So eine Betreuung will ich</a><a class="more" href="#check">Weiter: Der 60-Sekunden-Check</a></div>
 </div>
 <div class="cstage"><div class="phone"><div class="scr" id="cv"></div></div><div class="stamp" id="stamp">Vorschau</div></div>
 </div></section>
@@ -641,6 +650,7 @@ footer a{color:var(--mute)}
 <div id="qs"></div>
 <div class="qside"><figure class="qph rv"><img src="img/k-check.jpg" width="1200" height="900" alt="Inhaberin telefoniert am Laptop in ihrer Werkstatt." loading="lazy"></figure><div class="res" id="res"></div></div>
 </div>
+<div class="next rv c"><a class="btn pe" href="#kontakt">Ergebnis mit uns besprechen</a><a class="more" href="#arbeiten">Weiter: Arbeiten, die online sind</a></div>
 </div></section>
 
 <section class="band" id="arbeiten" style="background:var(--sand)"><div class="in">
@@ -650,13 +660,14 @@ footer a{color:var(--mute)}
 <div class="nav"><button id="gp" aria-label="Zurück">‹</button><button id="gn" aria-label="Weiter">›</button></div>
 </div>
 <div class="gal scroll" id="gal" tabindex="0"></div>
+<div class="next rv"><a class="btn ol" href="#kontakt">So eine Seite für meinen Betrieb</a><a class="more" href="#ki">Weiter: Mehr mit KI</a></div>
 </div></section>
 
 <section class="band ki" id="ki"><div class="in">
 <h2 class="rv">Websites sind der Anfang. <em class="s">Mit KI geht heute fast alles.</em></h2>
 <p class="lead rv" style="margin-top:14px">Was vor zwei Jahren ein Agenturbudget gebraucht hat, machen wir heute für Kleinbetriebe. Sagen Sie uns, was Sie sich wünschen, wir sagen Ihnen, was es kostet.</p>
 <div class="kg" id="kg"></div>
-<div class="kcta rv"><a class="btn pe" href="#kontakt">Idee besprechen</a><span class="mini">Fixpreis vor Beginn, keine Überraschungen.</span></div>
+<div class="kcta rv"><a class="btn pe" href="#kontakt">Idee besprechen</a><span class="mini">Fixpreis vor Beginn, keine Überraschungen.</span><a class="more" href="#gutschein">Weiter: Gutschein für den KI-Check</a></div>
 </div></section>
 
 <section class="pban" aria-label="Stimmungsbild">
@@ -687,6 +698,7 @@ footer a{color:var(--mute)}
 </div>
 <figure class="gph rv"><img src="img/k-beratung.jpg" width="1200" height="800" alt="Zwei Menschen besprechen etwas am Tablet in einem Café." loading="lazy"></figure>
 </div>
+<div class="next rv c"><a class="more" href="#preise">Weiter: Faire Fixpreise</a></div>
 </div></section>
 
 <section class="band" id="preise"><div class="in">
@@ -703,6 +715,7 @@ footer a{color:var(--mute)}
 <div class="rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></i><div><b>Upgrade jederzeit.</b><span>Differenz zahlen, neue Monatsrate.</span></div></div>
 <div class="rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><div><b>Preise netto.</b><span>Zuzüglich 20 % USt.</span></div></div>
 </div>
+<div class="next rv"><a class="btn ol" href="#kontakt">Welches Paket passt? Kurz beraten lassen</a><a class="more" href="#rechner">Weiter: Was Sie wirklich zahlen</a></div>
 </div></section>
 
 <section class="band calc" id="rechner"><div class="in">
@@ -719,15 +732,17 @@ footer a{color:var(--mute)}
 <div class="tbl"><div class="scroll"><table class="ct2" id="cmp"></table></div>
 <p class="mini" id="cmpnote" style="margin:14px 0 0"></p></div>
 </details>
+<div class="next rv c"><a class="btn pe" href="#kontakt">Zahlen für meinen Betrieb besprechen</a><a class="more" href="#umsteigen">Weiter: Schluss mit Baukasten-Basteln</a></div>
 </div></section>
 
-<section class="band swo"><div class="in">
+<section class="band swo" id="umsteigen"><div class="in">
 <div>
 <span class="eyebrow rv">Umsteiger-Aktion.</span>
 <h2 class="rv">Schluss mit <em class="s">Baukasten-Basteln.</em></h2>
 <p class="lead rv" style="margin-top:14px">Sie haben eine Seite bei Wix, Jimdo oder einem anderen Baukasten und verbringen Abende damit? Wir übernehmen Ihre Inhalte, machen die Seite besser und kümmern uns ab sofort um alles.</p>
 <a class="btn pe rv" href="#kontakt">Umsteigen und abgeben</a>
 <p class="mini rv" style="margin:18px 0 0">Gilt für das Paket Start. Befristete Aktion, Preise netto.</p>
+<div class="next rv" style="margin-top:18px"><a class="more" href="#module">Weiter: Mehr Wirkung, wenn Sie wollen</a></div>
 
 <figure class="swo-ph rv"><img src="img/k-inhaber.jpg" width="1200" height="800" alt="Unternehmer mit Handy, entspannt." loading="lazy"></figure>
 </div>
@@ -743,13 +758,14 @@ footer a{color:var(--mute)}
 </div>
 </div></section>
 
-<section class="band" style="padding-top:clamp(36px,5vw,72px)"><div class="in">
+<section class="band" id="module" style="padding-top:clamp(36px,5vw,72px)"><div class="in">
 <h2 class="rv">Mehr Wirkung, <em class="s">wenn Sie wollen.</em></h2>
 <p class="lead rv" style="margin-top:14px">Einzeln buchbar, zu jedem Paket. Fixpreis vorab, netto.</p>
 <div class="mods rv" id="mods"></div>
+<div class="next rv"><a class="more" href="#ueber">Weiter: Wer dahinter steht</a></div>
 </div></section>
 
-<section class="band ab" style="background:var(--sand)"><div class="in">
+<section class="band ab" id="ueber" style="background:var(--sand)"><div class="in">
 <div class="phw rv"><div class="ph0"><img src="img/cb.jpg" alt="Christoph Bäckenberger" width="760" height="950" loading="lazy"></div><div class="nm"><b>Christoph Bäckenberger.</b>Ihr Ansprechpartner, Graz.</div></div>
 <div>
 <h2 class="rv">Hinter Bakershill Marketing <em class="s">stehe ich persönlich.</em></h2>
@@ -760,6 +776,7 @@ footer a{color:var(--mute)}
 <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><div><b>Ein Ansprechpartner.</b><span>Sie reden mit mir, nicht mit einer Hotline. Kurze Wege, klare Antworten.</span></div></li>
 <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/><circle cx="12" cy="12" r="3"/></svg></i><div><b>Mit KI schneller.</b><span>Modernste Werkzeuge sparen Wochen an Arbeit. Diesen Vorteil geben wir im Preis an Sie weiter.</span></div></li>
 </ul>
+<div class="next rv"><a class="btn pe" href="#kontakt">Mit mir reden</a><a class="more" href="#fragen">Weiter: Was Kunden zuerst fragen</a></div>
 </div>
 </div></section>
 
@@ -796,6 +813,8 @@ footer a{color:var(--mute)}
 <a id="fmail" class="btn ol" hidden>Stattdessen mit dem E-Mail-Programm senden</a>
 </form>
 </div></section>
+
+<div class="sbar" id="sbar"><a class="btn cu" href="#kontakt">Erstgespräch anfragen</a><a class="btn ol" href="#gutschein">Gutschein</a></div>
 
 <footer><div class="in">
 <span><b>Bakershill Marketing</b> · marketing.bakershill.group</span>
@@ -1078,17 +1097,33 @@ $('#faq').innerHTML=FQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p>
 const F=$('#f'),SENT=$('#sent'),FM=$('#fmail'),FE=F.elements,DRAFT=!!document.querySelector('.draft');FE.ts.value=Math.floor(Date.now()/1000);
 const show=(m,err)=>{SENT.textContent=m;SENT.className=err?'err':'';SENT.style.display='block'};
 const mailto=()=>{const v=k=>(FE[k].value||'').trim();const body=`Name: ${v('name')}\nBetrieb: ${v('betrieb')}\nE-Mail: ${v('email')}\nTelefon: ${v('telefon')}\nBestehende Website: ${v('webseite')}\nInteresse: ${v('interesse')}\n\nNachricht:\n${v('nachricht')}`;return 'mailto:cb@bakershill.group?subject='+encodeURIComponent('Anfrage über marketing.bakershill.group')+'&body='+encodeURIComponent(body)};
-F.addEventListener('submit',async e=>{e.preventDefault();FM.hidden=true;
-if(!FE.name.value.trim()){show('Bitte geben Sie Ihren Namen an.',1);FE.name.focus();return}
-const em=FE.email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){show('Bitte geben Sie eine gültige E-Mail-Adresse an.',1);FE.email.focus();return}
-const tel=FE.telefon.value.trim();if(tel&&tel.replace(/\D/g,'').length<6){show('Bitte prüfen Sie die Telefonnummer.',1);FE.telefon.focus();return}
-if(!FE.dsgvo.checked){show('Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.',1);return}
+
+/* Prüfung direkt bei der Eingabe: nach dem Verlassen eines Felds oder beim Tippen, sobald es einmal geprüft wurde */
+const RULES={name:v=>v?'':'Bitte geben Sie Ihren Namen an.',
+ email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':(v?'Das sieht nicht nach einer E-Mail-Adresse aus, bitte prüfen Sie sie (z. B. name@firma.at).':'Bitte geben Sie Ihre E-Mail-Adresse an, damit wir antworten können.'),
+ telefon:v=>!v||v.replace(/\D/g,'').length>=6?'':'Bitte prüfen Sie die Telefonnummer, mindestens 6 Ziffern.',
+ dsgvo:(v,el)=>el.checked?'':'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.'};
+const lab=el=>el.closest('label');
+const note=el=>{const l=lab(el);let n=l.querySelector('.fe');if(!n){n=document.createElement('small');n.className='fe';n.id=(el.id||el.name)+'-fe';l.appendChild(n);el.setAttribute('aria-describedby',n.id)}return n};
+const check=(k,soft)=>{const el=FE[k];if(!el)return true;const val=(el.value||'').trim(),m=RULES[k](val,el),l=lab(el);
+  if(!m){l.classList.remove('bad');el.removeAttribute('aria-invalid');l.classList.toggle('ok',k!=='dsgvo'&&!!val);return true}
+  l.classList.remove('ok');if(soft)return false;l.classList.add('bad');note(el).textContent=m;el.setAttribute('aria-invalid','true');return false};
+Object.keys(RULES).forEach(k=>{const el=FE[k];if(!el)return;
+  el.addEventListener('blur',()=>{el.dataset.t=1;check(k)});
+  el.addEventListener('change',()=>{el.dataset.t=1;check(k)});
+  el.addEventListener('input',()=>check(k,!el.dataset.t))});
+F.addEventListener('reset',()=>{F.querySelectorAll('label.bad,label.ok').forEach(l=>l.classList.remove('bad','ok'));Object.keys(RULES).forEach(k=>{if(FE[k])delete FE[k].dataset.t})});
+const pruefen=()=>{const bad=Object.keys(RULES).filter(k=>{if(FE[k])FE[k].dataset.t=1;return !check(k)});if(bad.length){show(bad.length>1?'Bitte prüfen Sie die markierten Felder.':note(FE[bad[0]]).textContent,1);FE[bad[0]].focus();return false}return true};
+F.addEventListener('submit',async e=>{e.preventDefault();FM.hidden=true;SENT.style.display='none';
+if(!pruefen())return;
 if(DRAFT){show('Danke! Das ist ein Entwurf, hier wird nichts versendet. Auf der echten Seite melden wir uns rasch bei Ihnen.');return}
 const b=F.querySelector('button[type=submit]');b.disabled=true;
 try{const r=await fetch(F.action,{method:'POST',body:new FormData(F),headers:{Accept:'application/json'}});const j=await r.json();show(j.message,!j.ok);if(j.ok)F.reset();else if(j.fallback){FM.href=mailto();FM.hidden=false}}
 catch{show('Senden fehlgeschlagen. Bitte schreiben Sie an cb@bakershill.group oder nutzen Sie den Knopf darunter.',1);FM.href=mailto();FM.hidden=false}
 b.disabled=false});
 document.querySelectorAll('a[data-fp]').forEach(a=>a.addEventListener('click',()=>{$('#fp').value=a.dataset.fp}));
+/* Kontaktleiste am Handy: nur sichtbar, solange weder Seitenanfang noch Formular noch Fußzeile im Bild sind */
+const SB=$('#sbar');if(SB){const vis={};const sio=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id||e.target.tagName]=e.isIntersecting);SB.classList.toggle('on',!vis.top&&!vis.kontakt&&!vis.FOOTER)},{threshold:0});[$('#top'),$('#kontakt'),$('footer')].forEach(el=>el&&sio.observe(el))}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 drawCare();drawJourney();markSw();

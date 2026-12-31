@@ -3,7 +3,7 @@ declare(strict_types=1);
 /* Kleiner SMTP-Versand ohne Fremdbibliothek, für IONOS (smtp.ionos.de, Port 465 SSL oder 587 STARTTLS, AUTH LOGIN).
    Einstellungen kommen aus mail-config.php (siehe mail-config.example.php). Fehlertexte enthalten nie Zugangsdaten. */
 
-function smtp_senden(array $cfg, string $an, string $betreff, string $text, string $antwortAn = '', string $anzeigename = 'Bakershill Marketing Website'): array
+function smtp_senden(array $cfg, string $an, string $betreff, string $text, string $antwortAn = '', string $anzeigename = 'Bakershill Marketing Website', string $html = '', array $extraKopf = []): array
 {
     $host   = (string)($cfg['host'] ?? 'smtp.ionos.de');
     $port   = (int)($cfg['port'] ?? 465);
@@ -62,13 +62,24 @@ function smtp_senden(array $cfg, string $an, string $betreff, string $text, stri
             'Subject: ' . smtp_kodiert($betreff),
             'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $domain . '>',
             'MIME-Version: 1.0',
-            'Content-Type: text/plain; charset=UTF-8',
-            'Content-Transfer-Encoding: quoted-printable',
             'X-Mailer: marketing.bakershill.group Kontaktformular',
         ];
         if ($antwortAn !== '' && filter_var($antwortAn, FILTER_VALIDATE_EMAIL)) $kopf[] = 'Reply-To: <' . $antwortAn . '>';
-        $text   = str_replace(["\r\n", "\r"], "\n", $text);
-        $inhalt = implode("\r\n", $kopf) . "\r\n\r\n" . quoted_printable_encode($text);
+        foreach ($extraKopf as $z) if (preg_match('/^[A-Za-z-]+: [^\r\n]+$/', $z)) $kopf[] = $z;
+        /* Text immer, HTML optional als multipart/alternative; beides quoted-printable */
+        $qp = static fn(string $s): string => quoted_printable_encode(str_replace(["\r\n", "\r"], "\n", $s));
+        if ($html === '') {
+            $kopf[] = 'Content-Type: text/plain; charset=UTF-8';
+            $kopf[] = 'Content-Transfer-Encoding: quoted-printable';
+            $rumpf = $qp($text);
+        } else {
+            $grenze = 'bk_' . bin2hex(random_bytes(10));
+            $kopf[] = 'Content-Type: multipart/alternative; boundary="' . $grenze . '"';
+            $rumpf = "--$grenze\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n" . $qp($text)
+                   . "\r\n--$grenze\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n" . $qp($html)
+                   . "\r\n--$grenze--";
+        }
+        $inhalt = implode("\r\n", $kopf) . "\r\n\r\n" . $rumpf;
         $inhalt = str_replace("\n", "\r\n", str_replace("\r\n", "\n", $inhalt));
         $inhalt = (string)preg_replace('/^\./m', '..', $inhalt); // Punkt-Verdopplung laut SMTP
         fwrite($fp, $inhalt . "\r\n.\r\n");

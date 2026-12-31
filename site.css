@@ -260,7 +260,7 @@ input,select,textarea{font:16px "Instrument Sans",sans-serif;padding:12px 14px;b
 input:focus,select:focus,textarea:focus{border-color:var(--pet2)}
 textarea{min-height:96px;resize:vertical}
 #sent{display:none;padding:12px 14px;border-radius:12px;background:#E3F2EA;color:var(--pet)}
-#sent.err{background:#FBE9E4;color:#7a2e14}
+#sent.err{background:#FBE9E4;color:#7a2e14}label.bad input,label.bad textarea,label.bad select{border-color:#B0532B;background:#FFF6F2}label.ok input,label.ok textarea{border-color:#2E7D5B;background:#FCFBF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E7D5B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") no-repeat right 14px center/18px;padding-right:40px}.fe{display:none;color:#8A3B1C;font-size:13px;line-height:1.35}label.bad .fe{display:block}.chk .fe{grid-column:1/-1}
 .chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px;color:var(--mute)}
 .chk input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--pet)}
 .chk a{color:var(--pet2)}

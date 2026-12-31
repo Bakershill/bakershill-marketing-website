@@ -33,11 +33,25 @@ const show=(m,err)=>{SENT.textContent=m;SENT.className=err?'err':'';SENT.style.d
 const v=k=>FE[k]?(FE[k].value||'').trim():'';
 const mailto=()=>{const z=[['Name','name'],['Betrieb','betrieb'],['E-Mail','email'],['Telefon','telefon'],['Bestehende Website','webseite'],['Interesse','interesse'],['Wunschtermin','termin'],['Gutschein','gutschein']].filter(x=>FE[x[1]]).map(x=>x[0]+': '+v(x[1])).join('\n');
   return 'mailto:cb@bakershill.group?subject='+encodeURIComponent('Anfrage über marketing.bakershill.group')+'&body='+encodeURIComponent(z+'\n\nNachricht:\n'+v('nachricht'))};
-F.addEventListener('submit',async e=>{e.preventDefault();if(FM)FM.hidden=true;
-  if(!v('name')){show('Bitte geben Sie Ihren Namen an.',1);FE.name.focus();return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))){show('Bitte geben Sie eine gültige E-Mail-Adresse an.',1);FE.email.focus();return}
-  if(v('telefon')&&v('telefon').replace(/\D/g,'').length<6){show('Bitte prüfen Sie die Telefonnummer.',1);FE.telefon.focus();return}
-  if(!FE.dsgvo.checked){show('Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.',1);return}
+
+/* Prüfung direkt bei der Eingabe: nach dem Verlassen eines Felds oder beim Tippen, sobald es einmal geprüft wurde */
+const RULES={name:v=>v?'':'Bitte geben Sie Ihren Namen an.',
+ email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':(v?'Das sieht nicht nach einer E-Mail-Adresse aus, bitte prüfen Sie sie (z. B. name@firma.at).':'Bitte geben Sie Ihre E-Mail-Adresse an, damit wir antworten können.'),
+ telefon:v=>!v||v.replace(/\D/g,'').length>=6?'':'Bitte prüfen Sie die Telefonnummer, mindestens 6 Ziffern.',
+ dsgvo:(v,el)=>el.checked?'':'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.'};
+const lab=el=>el.closest('label');
+const note=el=>{const l=lab(el);let n=l.querySelector('.fe');if(!n){n=document.createElement('small');n.className='fe';n.id=(el.id||el.name)+'-fe';l.appendChild(n);el.setAttribute('aria-describedby',n.id)}return n};
+const check=(k,soft)=>{const el=FE[k];if(!el)return true;const val=(el.value||'').trim(),m=RULES[k](val,el),l=lab(el);
+  if(!m){l.classList.remove('bad');el.removeAttribute('aria-invalid');l.classList.toggle('ok',k!=='dsgvo'&&!!val);return true}
+  l.classList.remove('ok');if(soft)return false;l.classList.add('bad');note(el).textContent=m;el.setAttribute('aria-invalid','true');return false};
+Object.keys(RULES).forEach(k=>{const el=FE[k];if(!el)return;
+  el.addEventListener('blur',()=>{el.dataset.t=1;check(k)});
+  el.addEventListener('change',()=>{el.dataset.t=1;check(k)});
+  el.addEventListener('input',()=>check(k,!el.dataset.t))});
+F.addEventListener('reset',()=>{F.querySelectorAll('label.bad,label.ok').forEach(l=>l.classList.remove('bad','ok'));Object.keys(RULES).forEach(k=>{if(FE[k])delete FE[k].dataset.t})});
+const pruefen=()=>{const bad=Object.keys(RULES).filter(k=>{if(FE[k])FE[k].dataset.t=1;return !check(k)});if(bad.length){show(bad.length>1?'Bitte prüfen Sie die markierten Felder.':note(FE[bad[0]]).textContent,1);FE[bad[0]].focus();return false}return true};
+F.addEventListener('submit',async e=>{e.preventDefault();if(FM)FM.hidden=true;SENT.style.display='none';
+  if(!pruefen())return;
   if(DRAFT){show('Danke! Das ist ein Entwurf, hier wird nichts versendet. Auf der echten Seite melden wir uns rasch bei Ihnen.');return}
   const b=F.querySelector('button[type=submit]');b.disabled=true;
   try{const r=await fetch(F.action,{method:'POST',body:new FormData(F),headers:{Accept:'application/json'}});const j=await r.json();show(j.message,!j.ok);if(j.ok)F.reset();else if(j.fallback&&FM){FM.href=mailto();FM.hidden=false}}
