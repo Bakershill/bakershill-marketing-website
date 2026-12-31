@@ -715,7 +715,7 @@ footer a{color:var(--mute)}
 <div class="rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></i><div><b>Upgrade jederzeit.</b><span>Differenz zahlen, neue Monatsrate.</span></div></div>
 <div class="rv"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><div><b>Preise netto.</b><span>Zuzüglich 20 % USt.</span></div></div>
 </div>
-<div class="next rv"><a class="btn ol" href="#kontakt">Welches Paket passt? Kurz beraten lassen</a><a class="more" href="#rechner">Weiter: Was Sie wirklich zahlen</a></div>
+<div class="next rv"><a class="btn ol" href="#kontakt" data-berater="Welches Paket passt zu meinem Betrieb?">Welches Paket passt? Kurz beraten lassen</a><a class="more" href="#rechner">Weiter: Was Sie wirklich zahlen</a></div>
 </div></section>
 
 <section class="band calc" id="rechner"><div class="in">
@@ -784,7 +784,7 @@ footer a{color:var(--mute)}
 <div class="fq">
 <div class="side"><h2 class="rv">Was Kunden uns <em class="s">zuerst fragen.</em></h2>
 <p class="lead rv" style="margin-top:14px">Kurze Antworten auf die häufigsten Fragen. Ihre ist nicht dabei? Schreiben Sie uns, wir antworten persönlich.</p>
-<a class="btn ol rv" href="#kontakt" style="margin-top:6px">Frage stellen</a></div>
+<a class="btn ol rv" href="#kontakt" style="margin-top:6px" data-berater="">Frage stellen</a></div>
 <div class="faq rv" id="faq"></div>
 </div>
 </div></section>
@@ -1088,7 +1088,7 @@ const FQ=[
 ['Muss ich etwas Technisches machen?','Nein. Domain, Hosting, Mailadressen, Sicherheit, Updates und Backups erledigen wir. Sie bekommen fertige Zugangsdaten für Ihre Mails und sonst nichts zu tun.'],
 ['Was zählt als Änderung?','Kleine Dinge wie Texte, Bilder, Öffnungszeiten, Preise oder Termine zählen als je ein Wunsch. Neue Unterseiten oder Funktionen machen wir zum Fixpreis, den Sie vorher kennen.'],
 ['Wie lange bin ich gebunden?','12 Monate, danach monatlich kündbar. Wer die Variante mit 0 € Startkosten wählt, zahlt bei vorzeitigem Ende nur den offenen Rest des Einmalpreises.'],
-['Ich habe schon eine Seite bei Wix oder Jimdo.','Dann ist die Umsteiger-Aktion für Sie: Wir übernehmen Ihre Inhalte, 0 € Startkosten, und Sie zahlen weniger als heute für den Baukasten.'],
+['Ich habe schon eine Seite bei Wix oder Jimdo.','Dann ist die Umsteiger-Aktion für Sie: Wir übernehmen Ihre Inhalte, 0 € Startkosten, im ersten Jahr 49 € im Monat, danach 29 €. Ab dem zweiten Jahr zahlen Sie weniger als heute für den Baukasten, und die Arbeit nehmen wir Ihnen sofort ab.'],
 ['Werde ich damit bei Google gefunden?','Dafür bauen wir die Seite: saubere Struktur, schnelle Ladezeit, Texte mit den Suchbegriffen Ihrer Kunden, verbundenes Google-Unternehmensprofil. Für Ihren Ort und Ihre Leistung ist das meist der entscheidende Schritt. Wer mehr will, zum Beispiel Google-Werbung, bekommt ein eigenes Angebot.'],
 ['Kann ich später ein größeres Paket nehmen?','Jederzeit. Sie zahlen die Differenz beim Einmalpreis und ab dann die neue Monatsrate.']];
 $('#faq').innerHTML=FQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
